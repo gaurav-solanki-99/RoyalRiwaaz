@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-ivory: #fffdf8;
+  --bg-sand: #f7efe2;
+  --brand-maroon: #7c1d26;
+  --brand-gold: #c99b3b;
+  --text-ink: #241816;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  font-feature-settings: 'kern' 1;
+}
+
+@keyframes sandEnvelopeReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sandTextRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: 0.04em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sandLineGrow {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes sandFloatGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes sealGentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(156, 90, 60, 0.35);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 12px rgba(156, 90, 60, 0);
+  }
+}
+
+.animate-sand-reveal {
+  animation: sandEnvelopeReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sand-text-1 {
+  opacity: 0;
+  animation: sandTextRise 750ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+.animate-sand-text-2 {
+  opacity: 0;
+  animation: sandTextRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 320ms forwards;
+}
+
+.animate-sand-text-3 {
+  opacity: 0;
+  animation: sandTextRise 950ms cubic-bezier(0.22, 1, 0.36, 1) 540ms forwards;
+}
+
+.animate-sand-line {
+  opacity: 0;
+  animation: sandLineGrow 700ms cubic-bezier(0.22, 1, 0.36, 1) 760ms forwards;
+}
+
+.animate-sand-text-4 {
+  opacity: 0;
+  animation: sandTextRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 920ms forwards;
+}
+
+.animate-sand-text-5 {
+  opacity: 0;
+  animation: sandTextRise 800ms cubic-bezier(0.22, 1, 0.36, 1) 1140ms forwards;
+}
+
+.animate-sand-float {
+  animation: sandFloatGentle 2.2s ease-in-out infinite;
+}
+
+.animate-seal-pulse {
+  animation: sealGentlePulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sand-reveal,
+  .animate-sand-text-1,
+  .animate-sand-text-2,
+  .animate-sand-text-3,
+  .animate-sand-line,
+  .animate-sand-text-4,
+  .animate-sand-text-5,
+  .animate-sand-float,
+  .animate-seal-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

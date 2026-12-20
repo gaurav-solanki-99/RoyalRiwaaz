@@ -1,0 +1,27 @@
+{
+  "name": "wedding-invitation-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RoyalRiwaaz — Single Next.js Wedding Website Platform with Integrated Admin Studio & Dynamic Customer Invitations",
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @wedding/frontend dev",
+    "dev:frontend": "pnpm --filter @wedding/frontend dev",
+    "build": "pnpm -r build",
+    "build:packages": "pnpm --filter \"./packages/*\" build",
+    "build:frontend": "pnpm --filter @wedding/frontend build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @wedding/frontend test",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css,yml,yaml}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.7.3"
+  }
+}
