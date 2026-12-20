@@ -71,6 +71,11 @@ describe('SandEditorialInvitation ("Sand" Theme + Animated Envelope)', () => {
     );
 
     expect(html).toContain('#F7F3EC');
+    expect(html).toContain('/design-materials/sand/first-page-bg.mp4');
+    expect(html).toContain('/design-materials/sand/scroll-sections-bg.mp4');
+    expect(html).toContain('/design-materials/sand/turahi-right.png');
+    expect(html).toContain('/design-materials/sand/turahi-left.png');
+    expect(html).toContain('/design-materials/sand/dhol-player.png');
     expect(html).toContain('SAVE THE DATE');
     expect(html).toContain('Scroll to View Details');
     expect(html).toContain('Two Families, One Story');

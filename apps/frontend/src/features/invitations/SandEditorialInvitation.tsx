@@ -101,6 +101,69 @@ function isSafeMediaUrl(url: unknown): url is string {
   return isSafeHttpUrl(trimmed);
 }
 
+/** Ornamental Rajasthani Mewar scalloped arch header divider. */
+function MewarArchDivider({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 280 34"
+      fill="none"
+      aria-hidden="true"
+      className={`mx-auto h-7 w-56 text-[#8A6D4B] ${className}`}
+    >
+      <path
+        d="M8 24H92C102 24 108 16 116 11C124 6 132 4 140 2C148 4 156 6 164 11C172 16 178 24 188 24H272"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeOpacity="0.65"
+        strokeLinecap="round"
+      />
+      <path
+        d="M112 24C120 18 128 12 140 9C152 12 160 18 168 24"
+        stroke="#9C5A3C"
+        strokeWidth="1.1"
+        strokeOpacity="0.7"
+      />
+      <circle cx="140" cy="18" r="3" fill="#9C5A3C" fillOpacity="0.85" />
+      <circle cx="102" cy="24" r="1.8" fill="currentColor" fillOpacity="0.65" />
+      <circle cx="178" cy="24" r="1.8" fill="currentColor" fillOpacity="0.65" />
+    </svg>
+  );
+}
+
+/** Architectural silhouette of Udaipur City Palace domes & Lake Pichola ripples. */
+function UdaipurPalaceSkylineMotif() {
+  return (
+    <svg
+      viewBox="0 0 360 72"
+      fill="none"
+      aria-hidden="true"
+      className="mx-auto mb-3 h-14 w-72 text-[#8A6D4B]"
+    >
+      <path
+        d="M32 52H74V36L82 28L90 36V52H112V30C112 24 118 20 124 20C130 20 136 24 136 30V52H154V24L168 12L180 4L192 12L206 24V52H224V30C224 24 230 20 236 20C242 20 248 24 248 30V52H270V36L278 28L286 36V52H328"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeOpacity="0.65"
+        strokeLinejoin="round"
+      />
+      <path d="M180 4V0M82 28V24M278 28V24" stroke="#9C5A3C" strokeWidth="1.2" />
+      <path
+        d="M168 52V38C168 33 173 29 180 29C187 29 192 33 192 38V52"
+        stroke="#9C5A3C"
+        strokeWidth="1.15"
+        strokeOpacity="0.75"
+      />
+      <path
+        d="M18 59H342M54 64H306M98 69H262"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeOpacity="0.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 /** Smooth scroll-triggered reveal section using IntersectionObserver. */
 function ScrollRevealSection({
   id,
@@ -262,13 +325,23 @@ export function SandEditorialInvitation({
           </p>
         </div>
 
-        {/* 3D Perspective Envelope Stage */}
-        <div
-          className={`relative mx-auto w-full max-w-[390px] transition-all duration-700 ${
-            isOpening ? 'scale-105' : 'scale-100'
-          }`}
-          style={{ perspective: '1400px' }}
-        >
+        {/* 3D Perspective Envelope Stage flanked by Udaipur Turahi Heralds */}
+        <div className="relative mx-auto flex w-full max-w-4xl items-center justify-center gap-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/design-materials/sand/turahi-right.png"
+            alt="Rajasthani Turahi herald"
+            className={`hidden h-56 w-auto select-none object-contain transition-all duration-700 md:block ${
+              isOpening ? '-translate-x-4 opacity-0' : 'opacity-90'
+            }`}
+          />
+
+          <div
+            className={`relative w-full max-w-[390px] transition-all duration-700 ${
+              isOpening ? 'scale-105' : 'scale-100'
+            }`}
+            style={{ perspective: '1400px' }}
+          >
           <button
             type="button"
             onClick={handleOpenEnvelope}
@@ -367,6 +440,16 @@ export function SandEditorialInvitation({
               {isOpening ? 'Opening Invitation…' : 'Tap Seal to Open Invitation'}
             </button>
           </div>
+          </div>
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/design-materials/sand/turahi-left.png"
+            alt="Rajasthani Turahi herald"
+            className={`hidden h-56 w-auto select-none object-contain transition-all duration-700 md:block ${
+              isOpening ? 'translate-x-4 opacity-0' : 'opacity-90'
+            }`}
+          />
         </div>
       </div>
     );
@@ -386,13 +469,22 @@ export function SandEditorialInvitation({
     >
       {/* Screen 1: Full-Viewport Animated Save-The-Date Cover */}
       <section className="relative flex min-h-screen snap-start flex-col justify-between overflow-hidden border-b border-[#26221E]/12 bg-[#F7F3EC]">
-        {/* Background Mandala Paper Motif matching screenshot */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/design-materials/sand/template-bg.avif"
-          alt=""
+        {/* Looping Background Video behind Couple Names */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="/design-materials/sand/template-bg.avif"
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        >
+          <source src="/design-materials/sand/first-page-bg.mp4" type="video/mp4" />
+        </video>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(247,243,236,0.74)_18%,rgba(247,243,236,0.42)_100%)]"
         />
 
         {isPreviewMode && (
@@ -441,46 +533,52 @@ export function SandEditorialInvitation({
           </div>
         </header>
 
-        {/* Centered Staggered Animated Save-The-Date Typography (First View After Envelope) */}
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:px-12">
-          {heroPhotoUrl && (
-            <div className="animate-sand-text-1 mb-6 h-32 w-28 overflow-hidden rounded-t-full rounded-b-xl border border-[#8A6D4B]/45 bg-[#EFE8DC] p-1 shadow-md sm:h-40 sm:w-32">
-              <div
-                role="img"
-                aria-label={`${brideName} & ${groomName}`}
-                className="h-full w-full rounded-t-full rounded-b-lg bg-cover bg-center"
-                style={{ backgroundImage: `url('${heroPhotoUrl}')` }}
-              />
-            </div>
-          )}
+        {/* Centered Staggered Animated Save-The-Date inside Udaipur Jharokha Arch */}
+        <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-8 text-center">
+          <div className="w-full rounded-t-[150px] rounded-b-3xl border border-[#8A6D4B]/35 bg-[#F7F3EC]/58 px-6 py-10 shadow-[0_18px_50px_rgba(38,34,30,0.08)] backdrop-blur-[2px] sm:px-12 sm:py-12">
+            <MewarArchDivider className="animate-sand-text-1 mb-3" />
 
-          <p className="animate-sand-text-1 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#9C5A3C] sm:text-xs">
-            {locale === 'hi' ? 'तिथि सुरक्षित रखें • शुभ आमंत्रण' : 'SAVE THE DATE'}
-          </p>
+            {heroPhotoUrl && (
+              <div className="animate-sand-text-1 mx-auto mb-5 h-32 w-28 overflow-hidden rounded-t-full rounded-b-xl border border-[#8A6D4B]/45 bg-[#EFE8DC] p-1 shadow-md sm:h-40 sm:w-32">
+                <div
+                  role="img"
+                  aria-label={`${brideName} & ${groomName}`}
+                  className="h-full w-full rounded-t-full rounded-b-lg bg-cover bg-center"
+                  style={{ backgroundImage: `url('${heroPhotoUrl}')` }}
+                />
+              </div>
+            )}
 
-          <p className="animate-sand-text-2 mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#8A6D4B] sm:text-base">
-            {locale === 'hi'
-              ? raw.welcomeLineHi ||
-                'ईश्वर की असीम अनुकंपा एवं बड़ों के आशीर्वाद से, सपरिवार पधारने का स्नेहभरा आमंत्रण।'
-              : raw.welcomeLineEn ||
-                'With grateful hearts and the blessings of our families, we invite you to celebrate the union of'}
-          </p>
-
-          <h1 className="animate-sand-text-3 mt-7 font-display text-5xl font-normal leading-[1.12] tracking-tight text-[#26221E] sm:text-7xl">
-            {brideName}
-            <span className="mx-3 inline-block font-display text-4xl italic text-[#9C5A3C] sm:text-6xl">
-              &amp;
-            </span>
-            {groomName}
-          </h1>
-
-          <div className="animate-sand-line mx-auto my-8 h-px w-28 origin-center bg-[#8A6D4B]/55" />
-
-          <div className="animate-sand-text-4 space-y-2">
-            <p className="font-display text-2xl text-[#26221E] sm:text-3xl">{weddingDateSummary}</p>
-            <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#8A6D4B] sm:text-sm">
-              {cityVenueSummary}
+            <p className="animate-sand-text-1 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#9C5A3C] sm:text-xs">
+              {locale === 'hi' ? 'तिथि सुरक्षित रखें • शुभ आमंत्रण' : 'SAVE THE DATE'}
             </p>
+
+            <p className="animate-sand-text-2 mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#6E563A] sm:text-base">
+              {locale === 'hi'
+                ? raw.welcomeLineHi ||
+                  'ईश्वर की असीम अनुकंपा एवं बड़ों के आशीर्वाद से, सपरिवार पधारने का स्नेहभरा आमंत्रण।'
+                : raw.welcomeLineEn ||
+                  'With grateful hearts and the blessings of our families, we invite you to celebrate the union of'}
+            </p>
+
+            <h1 className="animate-sand-text-3 mt-6 font-display text-5xl font-normal leading-[1.12] tracking-tight text-[#26221E] sm:text-7xl">
+              {brideName}
+              <span className="mx-3 inline-block font-display text-4xl italic text-[#9C5A3C] sm:text-6xl">
+                &amp;
+              </span>
+              {groomName}
+            </h1>
+
+            <div className="animate-sand-line mx-auto my-7 h-px w-28 origin-center bg-[#8A6D4B]/60" />
+
+            <div className="animate-sand-text-4 space-y-2">
+              <p className="font-display text-2xl text-[#26221E] sm:text-3xl">
+                {weddingDateSummary}
+              </p>
+              <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#8A6D4B] sm:text-sm">
+                {cityVenueSummary}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -497,39 +595,79 @@ export function SandEditorialInvitation({
         </div>
       </section>
 
-      {/* Container for Smoothly Scrolled Inner Editorial Sections */}
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-        <article className="overflow-hidden rounded-2xl border border-[#8A6D4B]/25 bg-[#F7F3EC] shadow-[0_12px_40px_rgba(38,34,30,0.06)]">
-          {/* 2. Couple & Family Story */}
-          <ScrollRevealSection
-            id="sand-story-section"
-            className="border-b border-[#26221E]/12 bg-[#EFE8DC]/55 px-6 py-16 sm:px-12"
-          >
+      {/* Scrolled Udaipur Editorial Container with Sticky Background Video */}
+      <div className="relative overflow-x-clip">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="sticky top-0 h-screen w-full overflow-hidden">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="auto"
+              poster="/design-materials/sand/template-bg.avif"
+              className="h-full w-full object-cover"
+            >
+              <source src="/design-materials/sand/scroll-sections-bg.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-[#F7F3EC]/45" />
+          </div>
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+          <article className="overflow-hidden rounded-2xl border border-[#8A6D4B]/45 bg-[#FAF6EE]/92 shadow-[0_24px_64px_rgba(38,34,30,0.16)] backdrop-blur-[4px]">
+            {/* 2. Couple & Family Story — Heralded by Royal Turahi Players */}
+            <ScrollRevealSection
+              id="sand-story-section"
+              className="relative border-b border-[#8A6D4B]/20 bg-gradient-to-b from-[#EFE7D8]/80 to-[#FAF6EE]/90 px-6 py-16 sm:px-12"
+            >
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9C5A3C]">
-                {locale === 'hi' ? 'हमारी कहानी एवं परिवार' : 'Couple & Family Story'}
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-normal text-[#26221E] sm:text-4xl">
-                {locale === 'hi' ? 'दो परिवार, एक स्नेहिल बंधन' : 'Two Families, One Story'}
-              </h2>
-              <p className="mt-5 text-sm leading-7 text-[#26221E]/85">
+              <div className="flex items-center justify-center gap-4 sm:gap-8">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/design-materials/sand/turahi-right.png"
+                  alt="Udaipur Turahi horn player"
+                  className="h-24 w-auto select-none object-contain sm:h-32"
+                />
+                <div>
+                  <MewarArchDivider className="mb-1" />
+                  <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#8B3E23]">
+                    {locale === 'hi' ? 'हमारी कहानी एवं परिवार' : 'Couple & Family Story'}
+                  </p>
+                  <h2 className="mt-2 font-display text-3xl font-semibold text-[#1E1915] sm:text-5xl">
+                    {locale === 'hi' ? 'दो परिवार, एक स्नेहिल बंधन' : 'Two Families, One Story'}
+                  </h2>
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/design-materials/sand/turahi-left.png"
+                  alt="Udaipur Turahi horn player"
+                  className="h-24 w-auto select-none object-contain sm:h-32"
+                />
+              </div>
+
+              <p className="mt-6 text-base leading-8 text-[#2B231D] sm:text-lg">
                 {raw.storyNarrative ||
                   raw.coupleQuote ||
                   'What began as an unhurried conversation over filter coffee in Jaipur grew into four years of shared journeys, quiet Sunday mornings, and a deep love for family traditions. Surrounded by those who shaped our lives, we look forward to welcoming you by the tranquil lakes of Udaipur.'}
               </p>
 
               <div className="mt-9 grid gap-4 text-center sm:grid-cols-2">
-                <div className="rounded-xl border border-[#8A6D4B]/25 bg-[#F7F3EC] p-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A6D4B]">
+                <div className="rounded-t-2xl rounded-b-xl border border-[#8A6D4B]/35 border-t-2 border-t-[#8B3E23] bg-[#FFFDF9]/95 p-6 shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8B3E23]">
                     {locale === 'hi' ? 'वधू परिवार' : "Bride's Family"}
                   </p>
-                  <p className="mt-2 font-display text-lg text-[#26221E]">{brideParents}</p>
+                  <p className="mt-2 font-display text-xl font-semibold text-[#1E1915] sm:text-2xl">
+                    {brideParents}
+                  </p>
                 </div>
-                <div className="rounded-xl border border-[#8A6D4B]/25 bg-[#F7F3EC] p-5">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8A6D4B]">
+                <div className="rounded-t-2xl rounded-b-xl border border-[#8A6D4B]/35 border-t-2 border-t-[#8B3E23] bg-[#FFFDF9]/95 p-6 shadow-sm">
+                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#8B3E23]">
                     {locale === 'hi' ? 'वर परिवार' : "Groom's Family"}
                   </p>
-                  <p className="mt-2 font-display text-lg text-[#26221E]">{groomParents}</p>
+                  <p className="mt-2 font-display text-xl font-semibold text-[#1E1915] sm:text-2xl">
+                    {groomParents}
+                  </p>
                 </div>
               </div>
 
@@ -567,96 +705,120 @@ export function SandEditorialInvitation({
             </div>
           </ScrollRevealSection>
 
-          {/* 3. Event Schedule Cards/Rows */}
+          {/* 3. Event Schedule Cards — Celebratory Udaipur Dhol Theme */}
           <ScrollRevealSection
             id="sand-events-section"
-            className="border-b border-[#26221E]/12 px-6 py-16 sm:px-12"
+            className="border-b border-[#8A6D4B]/20 px-6 py-16 sm:px-12"
           >
-            <div className="mb-8 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9C5A3C]">
-                {locale === 'hi' ? 'समारोह कार्यक्रम' : 'Wedding Itinerary'}
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-normal text-[#26221E] sm:text-4xl">
-                {locale === 'hi' ? 'मांगलिक कार्यक्रम सूची' : 'Ceremonies & Celebrations'}
-              </h2>
+            <div className="mb-10 flex flex-col items-center justify-center gap-4 text-center sm:flex-row sm:gap-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/design-materials/sand/dhol-player.png"
+                alt="Rajasthani Dhol celebration"
+                className="h-28 w-auto select-none object-contain sm:h-36"
+              />
+              <div>
+                <MewarArchDivider className="mb-1" />
+                <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#8B3E23]">
+                  {locale === 'hi' ? 'समारोह कार्यक्रम' : 'Royal Udaipur Itinerary'}
+                </p>
+                <h2 className="mt-2 font-display text-3xl font-semibold text-[#1E1915] sm:text-5xl">
+                  {locale === 'hi' ? 'मांगलिक कार्यक्रम सूची' : 'Ceremonies & Celebrations'}
+                </h2>
+              </div>
             </div>
 
-            <div className="divide-y divide-[#26221E]/12 rounded-xl border border-[#8A6D4B]/25 bg-[#EFE8DC]/40">
+            <div className="space-y-4">
               {events.map((ev, index) => (
                 <div
                   key={`${ev.eventName ?? 'ceremony'}-${index}`}
-                  className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6"
+                  className="flex flex-col justify-between gap-4 rounded-xl border border-[#8A6D4B]/40 bg-[#FFFDF9]/95 p-5 shadow-sm transition hover:border-[#8B3E23]/60 hover:shadow-md sm:flex-row sm:items-center sm:p-6"
                 >
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A6D4B]">
-                        0{index + 1}
-                      </span>
-                      <h3 className="font-display text-xl font-normal text-[#26221E]">
+                  <div className="flex items-start gap-4">
+                    <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#8B3E23] font-display text-base font-semibold text-[#FAF6EE] shadow-sm">
+                      0{index + 1}
+                    </span>
+                    <div className="space-y-1.5">
+                      <h3 className="font-display text-2xl font-semibold text-[#1E1915] sm:text-[1.65rem]">
                         {ev.eventName || `Ceremony ${index + 1}`}
                       </h3>
-                    </div>
 
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#26221E]/75">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-[#9C5A3C]" />
-                        {ev.eventDate}
-                      </span>
-                      {ev.eventTime && (
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-medium text-[#2E251F] sm:text-[15px]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-[#9C5A3C]" />
-                          {ev.eventTime}
+                          <Calendar className="h-4 w-4 text-[#8B3E23]" />
+                          {ev.eventDate}
                         </span>
+                        {ev.eventTime && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <Clock className="h-4 w-4 text-[#8B3E23]" />
+                            {ev.eventTime}
+                          </span>
+                        )}
+                      </div>
+
+                      {ev.venueAddress && (
+                        <p className="inline-flex items-start gap-1.5 text-sm text-[#3A2F27] sm:text-[15px]">
+                          <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6B502F]" />
+                          <span>{ev.venueAddress}</span>
+                        </p>
                       )}
                     </div>
-
-                    {ev.venueAddress && (
-                      <p className="inline-flex items-start gap-1.5 text-xs text-[#26221E]/80">
-                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A6D4B]" />
-                        <span>{ev.venueAddress}</span>
-                      </p>
-                    )}
                   </div>
 
-                  {ev.dressCode && (
-                    <div className="shrink-0 sm:text-right">
-                      <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8A6D4B]">
-                        Dress Code
-                      </span>
-                      <span className="mt-1 inline-block rounded-full border border-[#9C5A3C]/30 bg-[#F7F3EC] px-3 py-1 text-xs font-medium text-[#9C5A3C]">
-                        {ev.dressCode}
-                      </span>
-                    </div>
-                  )}
+                  <div className="flex shrink-0 flex-col items-start gap-2 sm:items-end">
+                    {ev.dressCode && (
+                      <div className="sm:text-right">
+                        <span className="block text-[11px] font-bold uppercase tracking-[0.2em] text-[#6B502F]">
+                          Dress Code
+                        </span>
+                        <span className="mt-1 inline-block rounded-full border border-[#8B3E23]/40 bg-[#8B3E23]/10 px-3.5 py-1.5 text-xs font-semibold text-[#7A3219] sm:text-sm">
+                          {ev.dressCode}
+                        </span>
+                      </div>
+                    )}
+                    {isSafeHttpUrl(ev.mapsUrl) && (
+                      <a
+                        href={ev.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B3E23] hover:underline"
+                      >
+                        <Navigation className="h-3.5 w-3.5" /> Venue Map
+                      </a>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
           </ScrollRevealSection>
 
-          {/* 4. Venue & Travel Details */}
+          {/* 4. Venue & Travel Details — Udaipur Palace & Lake Pichola Skyline */}
           <ScrollRevealSection
             id="sand-travel-section"
-            className="border-b border-[#26221E]/12 bg-[#EFE8DC]/55 px-6 py-16 sm:px-12"
+            className="border-b border-[#8A6D4B]/20 bg-gradient-to-b from-[#EFE7D8]/80 to-[#FAF6EE]/90 px-6 py-16 sm:px-12"
           >
-            <div className="mb-8 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9C5A3C]">
-                {locale === 'hi' ? 'स्थान एवं यात्रा विवरण' : 'Venue & Travel'}
+            <div className="mb-9 text-center">
+              <UdaipurPalaceSkylineMotif />
+              <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#8B3E23]">
+                {locale === 'hi' ? 'उदयपुर स्थान एवं यात्रा विवरण' : 'The City of Lakes • Venue & Travel'}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-normal text-[#26221E] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-[#1E1915] sm:text-5xl">
                 {locale === 'hi' ? 'पधारने का मार्ग एवं आवास' : 'Getting Here & Stay'}
               </h2>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="flex flex-col justify-between rounded-xl border border-[#8A6D4B]/25 bg-[#F7F3EC] p-6">
-                <div className="space-y-2">
-                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6D4B]">
-                    <MapPin className="h-3.5 w-3.5 text-[#9C5A3C]" /> Primary Venue
+              <div className="flex flex-col justify-between rounded-t-3xl rounded-b-xl border border-[#8A6D4B]/35 border-t-2 border-t-[#8B3E23] bg-[#FFFDF9]/95 p-6 shadow-sm">
+                <div className="space-y-2.5">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8B3E23]">
+                    <MapPin className="h-4 w-4 text-[#8B3E23]" /> Royal Palace Venue
                   </p>
-                  <h3 className="font-display text-xl text-[#26221E]">{cityVenueSummary}</h3>
-                  <p className="text-xs leading-relaxed text-[#26221E]/75">
-                    Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001. Valet parking and
-                    lake jetty transfers are arranged for all wedding guests.
+                  <h3 className="font-display text-2xl font-semibold text-[#1E1915]">
+                    {cityVenueSummary}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#2E251F]">
+                    Haridasji Ki Magri, Lake Pichola, Udaipur, Rajasthan 313001. Valet parking and
+                    royal lake jetty transfers are arranged for all wedding guests.
                   </p>
                 </div>
 
@@ -665,30 +827,30 @@ export function SandEditorialInvitation({
                     href={primaryMapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-[#9C5A3C] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#9C5A3C] transition hover:bg-[#9C5A3C] hover:text-[#F7F3EC]"
+                    className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-[#8B3E23] bg-[#8B3E23] px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF6EE] transition hover:bg-[#702F19]"
                   >
-                    <Navigation className="h-3.5 w-3.5" />
+                    <Navigation className="h-4 w-4" />
                     {locale === 'hi' ? 'लोकेशन मैप खोलें' : 'Open Map & Directions'}
                   </a>
                 )}
               </div>
 
-              <div className="space-y-4 rounded-xl border border-[#8A6D4B]/25 bg-[#F7F3EC] p-6">
+              <div className="space-y-5 rounded-t-3xl rounded-b-xl border border-[#8A6D4B]/35 border-t-2 border-t-[#6B502F] bg-[#FFFDF9]/95 p-6 shadow-sm">
                 <div>
-                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6D4B]">
-                    <Plane className="h-3.5 w-3.5 text-[#9C5A3C]" /> Arrivals & Transfers
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8B3E23]">
+                    <Plane className="h-4 w-4 text-[#8B3E23]" /> Arrivals & Transfers
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#26221E]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-[#2E251F]">
                     {raw.travelAirportNote ||
                       'Maharana Pratap Airport (UDR) is 40 minutes from the venue; Udaipur City Railway Station is 15 minutes away. Dedicated chauffeur cars await confirmed arrivals.'}
                   </p>
                 </div>
-                <div className="h-px bg-[#26221E]/10" />
+                <div className="h-px bg-[#8A6D4B]/25" />
                 <div>
-                  <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8A6D4B]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#9C5A3C]" /> Hospitality & Stay
+                  <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#8B3E23]">
+                    <Sparkles className="h-4 w-4 text-[#8B3E23]" /> Hospitality & Stay
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#26221E]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-[#2E251F]">
                     {raw.travelStayNote ||
                       'Guest rooms are reserved from 17th Dec noon check-in through 19th Dec afternoon. Early winter mornings are crisp—please carry a light shawl for lakeside evenings.'}
                   </p>
@@ -697,16 +859,19 @@ export function SandEditorialInvitation({
             </div>
           </ScrollRevealSection>
 
-          {/* 5. RSVP & Guest Notes */}
+          {/* 5. RSVP & Guest Notes — Royal Udaipur Hospitality Blessing */}
           <ScrollRevealSection id="sand-rsvp-section" className="px-6 py-16 sm:px-12">
             <div className="mx-auto max-w-xl text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#9C5A3C]">
+              <MewarArchDivider className="mb-2" />
+              <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#8B3E23]">
                 {locale === 'hi' ? 'स्वागताकांक्षी एवं विनीत' : 'R.S.V.P. & Guest Notes'}
               </p>
-              <h2 className="mt-2 font-display text-3xl font-normal text-[#26221E] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-[#1E1915] sm:text-5xl">
                 {locale === 'hi' ? 'अपनी उपस्थिति की पुष्टि करें' : `Kindly Reply by ${rsvpDeadline}`}
               </h2>
-              <p className="mt-2 text-xs text-[#8A6D4B]">Hosted with warmth by {rsvpHosts}</p>
+              <p className="mt-2.5 text-sm font-medium text-[#6B502F]">
+                Hosted with warmth by {rsvpHosts}
+              </p>
 
               {rsvpSubmitted ? (
                 <div className="mt-6 space-y-3 rounded-xl border border-[#8A6D4B]/35 bg-[#EFE8DC] p-6 text-center">
@@ -736,16 +901,16 @@ export function SandEditorialInvitation({
               ) : (
                 <form
                   onSubmit={handleRsvpSubmit}
-                  className="mt-6 space-y-4 rounded-xl border border-[#8A6D4B]/30 bg-[#EFE8DC]/60 p-6 text-left"
+                  className="mt-6 space-y-4 rounded-xl border border-[#8A6D4B]/35 bg-[#FFFDF9]/95 p-6 text-left shadow-sm"
                 >
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-3">
                     <button
                       type="button"
                       onClick={() => setAttendance('accept')}
-                      className={`rounded-lg border px-3 py-2.5 text-xs font-medium transition ${
+                      className={`rounded-lg border px-3 py-3 text-sm font-semibold transition ${
                         attendance === 'accept'
-                          ? 'border-[#9C5A3C] bg-[#9C5A3C] text-[#F7F3EC]'
-                          : 'border-[#8A6D4B]/30 bg-[#F7F3EC] text-[#26221E]'
+                          ? 'border-[#8B3E23] bg-[#8B3E23] text-[#FAF6EE]'
+                          : 'border-[#8A6D4B]/35 bg-[#FAF6EE] text-[#1E1915]'
                       }`}
                     >
                       Joyfully Accepts
@@ -753,10 +918,10 @@ export function SandEditorialInvitation({
                     <button
                       type="button"
                       onClick={() => setAttendance('decline')}
-                      className={`rounded-lg border px-3 py-2.5 text-xs font-medium transition ${
+                      className={`rounded-lg border px-3 py-3 text-sm font-semibold transition ${
                         attendance === 'decline'
-                          ? 'border-[#26221E] bg-[#26221E] text-[#F7F3EC]'
-                          : 'border-[#8A6D4B]/30 bg-[#F7F3EC] text-[#26221E]'
+                          ? 'border-[#1E1915] bg-[#1E1915] text-[#FAF6EE]'
+                          : 'border-[#8A6D4B]/35 bg-[#FAF6EE] text-[#1E1915]'
                       }`}
                     >
                       Regretfully Declines
@@ -765,7 +930,7 @@ export function SandEditorialInvitation({
 
                   <div className="grid gap-3 sm:grid-cols-3">
                     <div className="sm:col-span-2">
-                      <label className="mb-1 block text-[11px] font-medium uppercase tracking-wider text-[#8A6D4B]">
+                      <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#6B502F]">
                         Guest / Family Name
                       </label>
                       <input
@@ -773,18 +938,18 @@ export function SandEditorialInvitation({
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
                         placeholder="e.g. Dr. Vikram & Meera Joshi"
-                        className="w-full rounded-lg border border-[#8A6D4B]/30 bg-[#F7F3EC] px-3 py-2 text-xs text-[#26221E] placeholder:text-[#26221E]/40 focus:border-[#9C5A3C] focus:outline-none"
+                        className="w-full rounded-lg border border-[#8A6D4B]/35 bg-[#FAF6EE] px-3 py-2.5 text-sm text-[#1E1915] placeholder:text-[#6B502F]/50 focus:border-[#8B3E23] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-[11px] font-medium uppercase tracking-wider text-[#8A6D4B]">
+                      <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#6B502F]">
                         Guests
                       </label>
                       <select
                         value={guestCount}
                         onChange={(e) => setGuestCount(e.target.value)}
                         disabled={attendance === 'decline'}
-                        className="w-full rounded-lg border border-[#8A6D4B]/30 bg-[#F7F3EC] px-3 py-2 text-xs text-[#26221E] disabled:opacity-50"
+                        className="w-full rounded-lg border border-[#8A6D4B]/35 bg-[#FAF6EE] px-3 py-2.5 text-sm text-[#1E1915] disabled:opacity-50"
                       >
                         <option value="1">1 Guest</option>
                         <option value="2">2 Guests</option>
@@ -795,7 +960,7 @@ export function SandEditorialInvitation({
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-[11px] font-medium uppercase tracking-wider text-[#8A6D4B]">
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#6B502F]">
                       Travel Arrival or Dietary Notes (Optional)
                     </label>
                     <textarea
@@ -803,21 +968,26 @@ export function SandEditorialInvitation({
                       value={guestNote}
                       onChange={(e) => setGuestNote(e.target.value)}
                       placeholder="Flight/train arrival time, Jain/vegan meal note, or wishes for the couple…"
-                      className="w-full rounded-lg border border-[#8A6D4B]/30 bg-[#F7F3EC] px-3 py-2 text-xs text-[#26221E] placeholder:text-[#26221E]/40 focus:border-[#9C5A3C] focus:outline-none"
+                      className="w-full rounded-lg border border-[#8A6D4B]/35 bg-[#FAF6EE] px-3 py-2.5 text-sm text-[#1E1915] placeholder:text-[#6B502F]/50 focus:border-[#8B3E23] focus:outline-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-[#9C5A3C] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F7F3EC] transition hover:bg-[#844A30]"
+                    className="w-full rounded-lg bg-[#8B3E23] px-4 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#FAF6EE] transition hover:bg-[#702F19]"
                   >
                     Confirm R.S.V.P.
                   </button>
                 </form>
               )}
+
+              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.26em] text-[#6B502F]">
+                ॥ शुभम् भवतु ॥ • Warmly Awaited in Udaipur
+              </p>
             </div>
           </ScrollRevealSection>
-        </article>
+          </article>
+        </div>
       </div>
     </div>
   );
