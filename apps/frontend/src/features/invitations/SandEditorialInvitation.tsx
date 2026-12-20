@@ -12,6 +12,8 @@ import {
   Plane,
   RotateCcw,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { LanguageCode, type PublicWebInvitationDto } from '@wedding/shared-types';
 
@@ -228,6 +230,8 @@ export function SandEditorialInvitation({
   const [locale, setLocale] = useState<'en' | 'hi'>(defaultLang);
   const [phase, setPhase] = useState<EnvelopePhase>(initialOpened ? 'opened' : 'closed');
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
 
   // Interactive RSVP preview state
   const [attendance, setAttendance] = useState<'accept' | 'decline'>('accept');
@@ -237,8 +241,12 @@ export function SandEditorialInvitation({
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
 
   useEffect(() => {
+    const audioEl = audioRef.current;
     return () => {
       if (openTimerRef.current) clearTimeout(openTimerRef.current);
+      if (audioEl) {
+        audioEl.pause();
+      }
     };
   }, []);
 
@@ -265,8 +273,34 @@ export function SandEditorialInvitation({
     : events.find((e) => isSafeHttpUrl(e.mapsUrl))?.mapsUrl ??
       'https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur';
 
+  const startMusic = () => {
+    const audioEl = audioRef.current;
+    if (!audioEl) return;
+    audioEl.volume = 0.65;
+    const playPromise = audioEl.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => setMusicPlaying(true))
+        .catch(() => setMusicPlaying(false));
+    } else {
+      setMusicPlaying(true);
+    }
+  };
+
+  const toggleMusic = () => {
+    const audioEl = audioRef.current;
+    if (!audioEl) return;
+    if (musicPlaying && !audioEl.paused) {
+      audioEl.pause();
+      setMusicPlaying(false);
+    } else {
+      startMusic();
+    }
+  };
+
   const handleOpenEnvelope = () => {
     if (phase !== 'closed') return;
+    startMusic();
     setPhase('opening');
     openTimerRef.current = setTimeout(() => {
       setPhase('opened');
@@ -294,6 +328,10 @@ export function SandEditorialInvitation({
     setRsvpSubmitted(true);
   };
 
+  const audioElement = (
+    <audio ref={audioRef} src="/design-materials/sand/wedding-theme.mp3" loop preload="auto" />
+  );
+
   // ============================================================================
   // Stage 1 & 2: Closed Luxury Mandala Envelope + Animated Opening Transition
   // ============================================================================
@@ -301,8 +339,10 @@ export function SandEditorialInvitation({
     const isOpening = phase === 'opening';
 
     return (
-      <div
-        className="flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-[#26221E]"
+      <>
+        {audioElement}
+        <div
+          className="flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 text-[#26221E]"
         style={{
           backgroundColor: '#F7F3EC',
           backgroundImage:
@@ -451,7 +491,8 @@ export function SandEditorialInvitation({
             }`}
           />
         </div>
-      </div>
+        </div>
+      </>
     );
   }
 
@@ -459,8 +500,10 @@ export function SandEditorialInvitation({
   // Stage 3: Full-Viewport Save-The-Date First Screen + Smooth Scroll Sections
   // ============================================================================
   return (
-    <div
-      className="animate-sand-reveal snap-y snap-proximity text-[#26221E]"
+    <>
+      {audioElement}
+      <div
+        className="animate-sand-reveal snap-y snap-proximity text-[#26221E]"
       style={{
         backgroundColor: '#F7F3EC',
         backgroundImage:
@@ -500,6 +543,20 @@ export function SandEditorialInvitation({
           </span>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleMusic}
+              aria-label={musicPlaying ? 'Pause wedding music' : 'Play wedding music'}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition ${
+                musicPlaying
+                  ? 'border-[#8B3E23]/45 bg-[#8B3E23] text-[#FAF6EE]'
+                  : 'border-[#8A6D4B]/35 bg-[#EFE8DC]/85 text-[#8A6D4B] hover:text-[#8B3E23]'
+              }`}
+            >
+              {musicPlaying ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              <span>{musicPlaying ? 'Music On' : 'Play Music'}</span>
+            </button>
+
             <button
               type="button"
               onClick={handleReplayEnvelope}
@@ -989,6 +1046,7 @@ export function SandEditorialInvitation({
           </article>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
