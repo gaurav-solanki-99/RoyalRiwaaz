@@ -49,6 +49,18 @@ export const SAND_CATEGORY: TemplateCategoryItem = {
 };
 
 export const ACTIVE_TEMPLATE_SLUG = 'sand-editorial-stationery-web';
+export const ROYAL_RAJASTHANI_TEMPLATE_SLUG = 'royal-rajasthani-heritage-web';
+
+export const RAJASTHANI_CATEGORY: TemplateCategoryItem = {
+  id: 'cat-royal-heritage',
+  slug: 'royal-heritage',
+  nameEn: 'Royal Heritage',
+  nameHi: 'शाही राजस्थानी हेरिटेज',
+  descriptionEn: 'Palace doors, sacred sky blessings, scratch-heart date & scroll-driven royal road.',
+  descriptionHi: 'महल के द्वार, शुभ आकाश, स्क्रैच-हार्ट दिनांक एवं शाही राजपथ अनुभव।',
+  isActive: true,
+  sortOrder: 2,
+};
 
 export const DEFAULT_SAND_CUSTOMIZATION: EditableSandPayload = {
   brideName: 'Ananya Sharma',
@@ -206,8 +218,116 @@ export const AVAILABLE_TEMPLATE_DETAIL: TemplateDetail = {
   ],
 };
 
-export const AVAILABLE_TEMPLATES: TemplateSummary[] = [AVAILABLE_TEMPLATE_DETAIL];
+export const DEFAULT_RAJASTHANI_CUSTOMIZATION: EditableSandPayload = {
+  brideName: 'Ananya Sharma',
+  groomName: 'Aarav Rathore',
+  welcomeLineEn:
+    'With the divine blessings of Lord Ganesha & our elders, we joyfully invite you to celebrate the royal union of',
+  welcomeLineHi:
+    'श्री गणेश जी की असीम अनुकंपा एवं बड़ों के आशीर्वाद से, सपरिवार पधारने का शाही आमंत्रण।',
+  coupleQuote:
+    'Two noble hearts uniting beneath the golden skies of Rajasthan — come celebrate our timeless Rajputana wedding.',
+  storyNarrative:
+    'From courtyard conversations in the Pink City to watching golden sunsets over Amber Fort, our journey led us back to the sandstone palaces of Jaipur. Surrounded by dhol beats, marigold garlands, and cherished elders, we await your blessings as we step onto this sacred path together.',
+  brideParents: 'Smt. Sunita & Shri Rajesh Sharma',
+  groomParents: 'Smt. Gayatri & Thakur Vikram Rathore',
+  rsvpHosts: 'The Rathore & Sharma Families',
+  rsvpDeadline: '30 October 2027',
+  weddingDateSummary: '25 November 2027',
+  cityVenueSummary: 'The Palace of Jaipur • Jaipur, Rajasthan',
+  venueMapsUrl: 'https://maps.google.com/?q=City+Palace+Jaipur+Rajasthan',
+  travelAirportNote:
+    'Jaipur International Airport (JAI) is 25 minutes from the palace estate; Jaipur Junction is 18 minutes away with dedicated heritage transfers.',
+  travelStayNote:
+    'Heritage suites are reserved across the palace courtyard from 23rd to 26th Nov 2027. November evenings in Jaipur are pleasantly crisp.',
+  heroPhotoUrl: '/design-materials/rajasthani/majestic-palace-venue.jpg',
+  storyPhotoUrl: '',
+  galleryImages: [],
+  events: [
+    {
+      eventName: 'Mehendi & Sangeet',
+      eventDate: 'Tuesday, 23 Nov 2027',
+      eventTime: '4:00 PM',
+      venueAddress: 'Palace Courtyard, The Palace of Jaipur',
+      dressCode: 'Marigold & Heritage Bandhani',
+      mapsUrl: 'https://maps.google.com/?q=City+Palace+Jaipur+Rajasthan',
+    },
+    {
+      eventName: 'Haldi Ceremony',
+      eventDate: 'Wednesday, 24 Nov 2027',
+      eventTime: '10:30 AM',
+      venueAddress: 'Lotus Pool Pavilion, Jaipur',
+      dressCode: 'Saffron Yellow & Ivory Linen',
+      mapsUrl: '',
+    },
+    {
+      eventName: 'The Royal Wedding (Shubh Vivah)',
+      eventDate: 'Thursday, 25 Nov 2027',
+      eventTime: '6:30 PM • Baraat Welcome',
+      venueAddress: 'The Heritage Darbar Hall, Palace of Jaipur, Rajasthan',
+      dressCode: 'Royal Rajputana Silk & Safa',
+      mapsUrl: 'https://maps.google.com/?q=City+Palace+Jaipur+Rajasthan',
+    },
+  ],
+};
+
+export const ROYAL_RAJASTHANI_TEMPLATE_DETAIL: TemplateDetail = {
+  id: 'tpl-royal-rajasthani',
+  slug: ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  categoryId: RAJASTHANI_CATEGORY.id,
+  categorySlug: RAJASTHANI_CATEGORY.slug,
+  categoryNameEn: RAJASTHANI_CATEGORY.nameEn,
+  categoryNameHi: RAJASTHANI_CATEGORY.nameHi,
+  titleEn: 'The Royal Rajasthani Heritage',
+  titleHi: 'रॉयल राजस्थानी हेरिटेज वेबसाइट',
+  descriptionEn:
+    'Outward-opening carved palace doors, Shree Ganesha golden sky, interactive gold-foil scratch heart date reveal, live countdown timer, and scroll-driven Royal Road journey.',
+  descriptionHi:
+    'खुलते राजस्थानी महल द्वार, श्री गणेशाय नमः स्वर्णिम आकाश, स्क्रैच-हार्ट दिनांक, लाइव काउंटडाउन एवं शाही राजपथ स्क्रॉल यात्रा।',
+  format: TemplateFormat.WEB,
+  isAnimated: true,
+  isFeatured: true,
+  supportedLanguage: LanguageCode.BOTH,
+  priceInr: 249900,
+  mrpInr: 329900,
+  thumbnailUrl: '/assets/venue-palace.png',
+  samplePreviewUrl: `/templates/${ROYAL_RAJASTHANI_TEMPLATE_SLUG}/preview`,
+  webThemeKey: 'royal-rajasthani-v1',
+  isPublished: true,
+  createdAt: '2026-12-21T00:00:00.000Z',
+  updatedAt: '2026-12-21T00:00:00.000Z',
+  animationConfig: { preset: 'palace-doors-royal-road', durationMs: 1200 },
+  layoutConfig: { navigationStyle: 'vertical-palace-journey', maxWidth: '100%' },
+  themeConfig: {
+    backgroundColor: '#F6E8CC',
+    surface: '#FFF8EB',
+    primaryColor: '#7A1C24',
+    accentColor: '#B87A1F',
+    inkColor: '#2B1610',
+  },
+  category: RAJASTHANI_CATEGORY,
+  pages: AVAILABLE_TEMPLATE_DETAIL.pages,
+};
+
+export const AVAILABLE_TEMPLATE_DETAILS: TemplateDetail[] = [
+  AVAILABLE_TEMPLATE_DETAIL,
+  ROYAL_RAJASTHANI_TEMPLATE_DETAIL,
+];
+
+export const AVAILABLE_TEMPLATES: TemplateSummary[] = AVAILABLE_TEMPLATE_DETAILS;
 
 export function getPublicTemplateBySlug(slug: string): TemplateDetail | null {
-  return slug === ACTIVE_TEMPLATE_SLUG ? AVAILABLE_TEMPLATE_DETAIL : null;
+  return AVAILABLE_TEMPLATE_DETAILS.find((tpl) => tpl.slug === slug) ?? null;
+}
+
+export function getDefaultCustomizationForTemplate(templateSlug: string): EditableSandPayload {
+  const source =
+    templateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
+      ? DEFAULT_RAJASTHANI_CUSTOMIZATION
+      : DEFAULT_SAND_CUSTOMIZATION;
+  return {
+    ...source,
+    galleryImages: [...(source.galleryImages ?? [])],
+    events: source.events.map((e) => ({ ...e })),
+  };
 }

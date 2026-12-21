@@ -18,6 +18,19 @@ interface PhoneThemeVisual {
 function getTemplateVisualTheme(template: TemplateSummary): PhoneThemeVisual {
   const slug = template.slug.toLowerCase();
 
+  if (slug.includes('rajasthani')) {
+    return {
+      screenClass: 'bg-gradient-to-b from-[#F9CA7A] via-[#D99B4E] to-[#7A1C24]',
+      textClass: 'text-[#2B1610]',
+      accentClass: 'text-[#7A1C24]',
+      motif: 'palace-scarlet',
+      couplePrimary: 'Ananya',
+      coupleSecondary: 'Aarav',
+      venueLine: 'The Palace of Jaipur, Rajasthan',
+      dateLine: '25th Nov 2027',
+    };
+  }
+
   if (slug.includes('sand')) {
     return {
       screenClass: 'bg-gradient-to-b from-[#F7F3EC] via-[#EFE8DC] to-[#E6DDD0]',

@@ -10,7 +10,11 @@ import {
   sanitizeSandPayload,
   upsertInvitation,
 } from './invitation-store';
-import { ACTIVE_TEMPLATE_SLUG, AVAILABLE_TEMPLATES } from './template-catalog';
+import {
+  ACTIVE_TEMPLATE_SLUG,
+  AVAILABLE_TEMPLATES,
+  ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+} from './template-catalog';
 
 describe('Pure Frontend Admin Auth, Invitation Store & Share Token', () => {
   const createdSlugs: string[] = [];
@@ -28,9 +32,12 @@ describe('Pure Frontend Admin Auth, Invitation Store & Share Token', () => {
     expect(verifyFrontendAdminLogin('other', 'Gaurav@99')).toBeNull();
   });
 
-  it('exposes only the single Warm Sand Editorial Stationery template', () => {
-    expect(AVAILABLE_TEMPLATES).toHaveLength(1);
-    expect(AVAILABLE_TEMPLATES[0]?.slug).toBe(ACTIVE_TEMPLATE_SLUG);
+  it('exposes Warm Sand Editorial Stationery and Royal Rajasthani Heritage templates', () => {
+    expect(AVAILABLE_TEMPLATES).toHaveLength(2);
+    expect(AVAILABLE_TEMPLATES.map((t) => t.slug)).toEqual([
+      ACTIVE_TEMPLATE_SLUG,
+      ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+    ]);
   });
 
   it('sanitizes XSS/unsafe URLs, validates slugs, and manages browser store drafts/published links', () => {
@@ -81,5 +88,21 @@ describe('Pure Frontend Admin Auth, Invitation Store & Share Token', () => {
     const decoded = decodeShareToken(published.slug, token);
     expect(decoded?.payload.brideName).toBe('Riya Mehra');
     expect(decoded?.payload.weddingDateSummary).toBe('21 – 22 Feb 2027');
+
+    const royalRecord = upsertInvitation({
+      slug: `royal-demo-${Date.now().toString(36)}`,
+      templateSlug: ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+      status: 'PUBLISHED',
+      language: LanguageCode.BOTH,
+      payload: {
+        brideName: 'Meera Chauhan',
+        groomName: 'Devraj Sisodia',
+      },
+    });
+    createdSlugs.push(royalRecord.slug);
+
+    const royalDecoded = decodeShareToken(royalRecord.slug, encodeShareToken(royalRecord));
+    expect(royalDecoded?.templateSlug).toBe(ROYAL_RAJASTHANI_TEMPLATE_SLUG);
+    expect(royalDecoded?.payload.groomName).toBe('Devraj Sisodia');
   });
 });

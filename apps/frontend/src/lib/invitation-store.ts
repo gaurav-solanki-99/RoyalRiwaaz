@@ -3,7 +3,10 @@ import { RESERVED_INVITATION_SLUGS, slugifyInvitationTitle } from '@wedding/shar
 import {
   ACTIVE_TEMPLATE_SLUG,
   AVAILABLE_TEMPLATE_DETAIL,
+  DEFAULT_RAJASTHANI_CUSTOMIZATION,
   DEFAULT_SAND_CUSTOMIZATION,
+  ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  getPublicTemplateBySlug,
   type EditableSandPayload,
   type SandEventItem,
 } from './template-catalog';
@@ -83,7 +86,10 @@ export function isValidCustomerSlug(slug: string): boolean {
   return true;
 }
 
-export function sanitizeSandPayload(input: Partial<EditableSandPayload>): EditableSandPayload {
+export function sanitizeSandPayload(
+  input: Partial<EditableSandPayload>,
+  defaults: EditableSandPayload = DEFAULT_SAND_CUSTOMIZATION,
+): EditableSandPayload {
   const eventsInput = Array.isArray(input.events)
     ? input.events
     : DEFAULT_SAND_CUSTOMIZATION.events;
@@ -108,37 +114,31 @@ export function sanitizeSandPayload(input: Partial<EditableSandPayload>): Editab
     : [];
 
   return {
-    brideName: cleanText(input.brideName, DEFAULT_SAND_CUSTOMIZATION.brideName),
-    groomName: cleanText(input.groomName, DEFAULT_SAND_CUSTOMIZATION.groomName),
-    welcomeLineEn: cleanText(input.welcomeLineEn, DEFAULT_SAND_CUSTOMIZATION.welcomeLineEn),
-    welcomeLineHi: cleanText(input.welcomeLineHi, DEFAULT_SAND_CUSTOMIZATION.welcomeLineHi),
-    coupleQuote: cleanText(input.coupleQuote, DEFAULT_SAND_CUSTOMIZATION.coupleQuote),
-    storyNarrative: cleanText(input.storyNarrative, DEFAULT_SAND_CUSTOMIZATION.storyNarrative),
-    brideParents: cleanText(input.brideParents, DEFAULT_SAND_CUSTOMIZATION.brideParents),
-    groomParents: cleanText(input.groomParents, DEFAULT_SAND_CUSTOMIZATION.groomParents),
-    rsvpHosts: cleanText(input.rsvpHosts, DEFAULT_SAND_CUSTOMIZATION.rsvpHosts),
-    rsvpDeadline: cleanText(input.rsvpDeadline, DEFAULT_SAND_CUSTOMIZATION.rsvpDeadline),
-    weddingDateSummary: cleanText(
-      input.weddingDateSummary,
-      DEFAULT_SAND_CUSTOMIZATION.weddingDateSummary,
-    ),
-    cityVenueSummary: cleanText(input.cityVenueSummary, DEFAULT_SAND_CUSTOMIZATION.cityVenueSummary),
-    venueMapsUrl:
-      sanitizeImageOrLinkUrl(input.venueMapsUrl, false) || DEFAULT_SAND_CUSTOMIZATION.venueMapsUrl,
-    travelAirportNote: cleanText(
-      input.travelAirportNote,
-      DEFAULT_SAND_CUSTOMIZATION.travelAirportNote,
-    ),
-    travelStayNote: cleanText(input.travelStayNote, DEFAULT_SAND_CUSTOMIZATION.travelStayNote),
+    brideName: cleanText(input.brideName, defaults.brideName),
+    groomName: cleanText(input.groomName, defaults.groomName),
+    welcomeLineEn: cleanText(input.welcomeLineEn, defaults.welcomeLineEn),
+    welcomeLineHi: cleanText(input.welcomeLineHi, defaults.welcomeLineHi),
+    coupleQuote: cleanText(input.coupleQuote, defaults.coupleQuote),
+    storyNarrative: cleanText(input.storyNarrative, defaults.storyNarrative),
+    brideParents: cleanText(input.brideParents, defaults.brideParents),
+    groomParents: cleanText(input.groomParents, defaults.groomParents),
+    rsvpHosts: cleanText(input.rsvpHosts, defaults.rsvpHosts),
+    rsvpDeadline: cleanText(input.rsvpDeadline, defaults.rsvpDeadline),
+    weddingDateSummary: cleanText(input.weddingDateSummary, defaults.weddingDateSummary),
+    cityVenueSummary: cleanText(input.cityVenueSummary, defaults.cityVenueSummary),
+    venueMapsUrl: sanitizeImageOrLinkUrl(input.venueMapsUrl, false) || defaults.venueMapsUrl,
+    travelAirportNote: cleanText(input.travelAirportNote, defaults.travelAirportNote),
+    travelStayNote: cleanText(input.travelStayNote, defaults.travelStayNote),
     heroPhotoUrl: sanitizeImageOrLinkUrl(input.heroPhotoUrl, true),
     storyPhotoUrl: sanitizeImageOrLinkUrl(input.storyPhotoUrl, true),
     galleryImages,
-    events: events.length > 0 ? events : DEFAULT_SAND_CUSTOMIZATION.events,
+    events: events.length > 0 ? events : defaults.events,
   };
 }
 
 function getDefaultSeedRecords(): StoredWeddingInvitation[] {
   const now = '2026-12-20T00:00:00.000Z';
+  const royalNow = '2026-12-21T00:00:00.000Z';
   return [
     {
       id: 'inv-demo-ananya-aarav',
@@ -150,6 +150,17 @@ function getDefaultSeedRecords(): StoredWeddingInvitation[] {
       createdAt: now,
       updatedAt: now,
       publishedAt: now,
+    },
+    {
+      id: 'inv-demo-aarav-ananya-jaipur',
+      slug: 'aarav-ananya-jaipur-2027',
+      templateSlug: ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+      status: 'PUBLISHED',
+      language: LanguageCode.BOTH,
+      payload: DEFAULT_RAJASTHANI_CUSTOMIZATION,
+      createdAt: royalNow,
+      updatedAt: royalNow,
+      publishedAt: royalNow,
     },
   ];
 }
@@ -244,8 +255,14 @@ export function upsertInvitation(input: {
   payload: Partial<EditableSandPayload>;
 }): StoredWeddingInvitation {
   const all = [...readStore()];
-  const payload = sanitizeSandPayload(input.payload);
-  const templateSlug = ACTIVE_TEMPLATE_SLUG;
+  const resolvedTemplate =
+    getPublicTemplateBySlug(input.templateSlug ?? '') ?? AVAILABLE_TEMPLATE_DETAIL;
+  const templateSlug = resolvedTemplate.slug;
+  const defaultsForTemplate =
+    templateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
+      ? DEFAULT_RAJASTHANI_CUSTOMIZATION
+      : DEFAULT_SAND_CUSTOMIZATION;
+  const payload = sanitizeSandPayload(input.payload, defaultsForTemplate);
   const language =
     input.language === LanguageCode.EN ||
     input.language === LanguageCode.HI ||
@@ -312,17 +329,18 @@ export function deleteInvitationBySlug(slug: string): boolean {
 export function toPublicWebInvitationDto(
   record: StoredWeddingInvitation,
 ): PublicWebInvitationDto {
+  const tpl = getPublicTemplateBySlug(record.templateSlug) ?? AVAILABLE_TEMPLATE_DETAIL;
   return {
     slug: record.slug,
     language: record.language,
-    templateSlug: AVAILABLE_TEMPLATE_DETAIL.slug,
-    templateTitleEn: AVAILABLE_TEMPLATE_DETAIL.titleEn,
-    templateTitleHi: AVAILABLE_TEMPLATE_DETAIL.titleHi,
-    webThemeKey: AVAILABLE_TEMPLATE_DETAIL.webThemeKey ?? 'sand-editorial-v1',
-    isAnimated: AVAILABLE_TEMPLATE_DETAIL.isAnimated,
-    animationConfig: AVAILABLE_TEMPLATE_DETAIL.animationConfig ?? null,
-    layoutConfig: AVAILABLE_TEMPLATE_DETAIL.layoutConfig ?? null,
-    themeConfig: AVAILABLE_TEMPLATE_DETAIL.themeConfig ?? null,
+    templateSlug: tpl.slug,
+    templateTitleEn: tpl.titleEn,
+    templateTitleHi: tpl.titleHi,
+    webThemeKey: tpl.webThemeKey ?? 'sand-editorial-v1',
+    isAnimated: tpl.isAnimated,
+    animationConfig: tpl.animationConfig ?? null,
+    layoutConfig: tpl.layoutConfig ?? null,
+    themeConfig: tpl.themeConfig ?? null,
     publishedAt: record.publishedAt,
     webPayload: record.payload as unknown as Record<string, unknown>,
   };
@@ -346,7 +364,11 @@ export function encodeShareToken(record: StoredWeddingInvitation): string {
     galleryImages: (record.payload.galleryImages ?? []).filter((u) => !u.startsWith('data:')),
   };
 
-  const json = JSON.stringify({ l: record.language, p: compactPayload });
+  const json = JSON.stringify({
+    t: record.templateSlug,
+    l: record.language,
+    p: compactPayload,
+  });
   const bytes = new TextEncoder().encode(json);
   let binary = '';
   for (const b of bytes) {
@@ -369,13 +391,23 @@ export function decodeShareToken(
       bytes[i] = binary.charCodeAt(i);
     }
     const json = new TextDecoder().decode(bytes);
-    const parsed = JSON.parse(json) as { l?: LanguageCode; p?: Partial<EditableSandPayload> };
-    const sanitized = sanitizeSandPayload(parsed.p ?? {});
+    const parsed = JSON.parse(json) as {
+      t?: string;
+      l?: LanguageCode;
+      p?: Partial<EditableSandPayload>;
+    };
+    const resolvedTemplate =
+      getPublicTemplateBySlug(parsed.t ?? '') ?? AVAILABLE_TEMPLATE_DETAIL;
+    const defaultsForTemplate =
+      resolvedTemplate.slug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
+        ? DEFAULT_RAJASTHANI_CUSTOMIZATION
+        : DEFAULT_SAND_CUSTOMIZATION;
+    const sanitized = sanitizeSandPayload(parsed.p ?? {}, defaultsForTemplate);
     const now = new Date().toISOString();
     return {
       id: `shared-${slug}`,
       slug: normalizeSlug(slug) || 'shared-invitation',
-      templateSlug: ACTIVE_TEMPLATE_SLUG,
+      templateSlug: resolvedTemplate.slug,
       status: 'PUBLISHED',
       language:
         parsed.l === LanguageCode.EN ||

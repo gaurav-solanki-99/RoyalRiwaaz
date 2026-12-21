@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { LanguageCode, type PublicWebInvitationDto } from '@wedding/shared-types';
 import { SandEditorialInvitation } from './SandEditorialInvitation';
+import { RajasthaniRoyalInvitation } from './RajasthaniRoyalInvitation';
 
 interface WebInvitationEvent {
   eventName?: string;
@@ -150,6 +151,10 @@ export function WebInvitationRenderer({
 
   if (invitation.webThemeKey === 'sand-editorial-v1') {
     return <SandEditorialInvitation invitation={invitation} isPreviewMode={isPreviewMode} />;
+  }
+
+  if (invitation.webThemeKey === 'royal-rajasthani-v1') {
+    return <RajasthaniRoyalInvitation invitation={invitation} isPreviewMode={isPreviewMode} />;
   }
 
   const showTabs =

@@ -20,6 +20,7 @@ import { LanguageCode, type PublicWebInvitationDto } from '@wedding/shared-types
 import { slugifyInvitationTitle } from '@wedding/shared-utils';
 import { Badge, Button, Card } from '@wedding/ui';
 import { SandEditorialInvitation } from '@/features/invitations/SandEditorialInvitation';
+import { RajasthaniRoyalInvitation } from '@/features/invitations/RajasthaniRoyalInvitation';
 import {
   clearFrontendAdminSession,
   getFrontendAdminSession,
@@ -37,18 +38,17 @@ import {
 import {
   ACTIVE_TEMPLATE_SLUG,
   AVAILABLE_TEMPLATE_DETAIL,
-  DEFAULT_SAND_CUSTOMIZATION,
+  AVAILABLE_TEMPLATES,
+  ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  getDefaultCustomizationForTemplate,
+  getPublicTemplateBySlug,
   type EditableSandPayload,
   type SandEventItem,
 } from '@/lib/template-catalog';
 import { VENDOR_WHATSAPP_E164 } from '@/lib/whatsapp';
 
-function cloneDefaultPayload(): EditableSandPayload {
-  return {
-    ...DEFAULT_SAND_CUSTOMIZATION,
-    galleryImages: [...(DEFAULT_SAND_CUSTOMIZATION.galleryImages ?? [])],
-    events: DEFAULT_SAND_CUSTOMIZATION.events.map((e) => ({ ...e })),
-  };
+function cloneDefaultPayload(templateSlug: string = ACTIVE_TEMPLATE_SLUG): EditableSandPayload {
+  return getDefaultCustomizationForTemplate(templateSlug);
 }
 
 /** Compresses a browser-selected image into a lightweight JPEG Data URL for localStorage storage. */
@@ -111,9 +111,17 @@ export function AdminDashboard() {
 
   // Active editor state
   const [editingId, setEditingId] = useState<string | undefined>(undefined);
+  const [selectedTemplateSlug, setSelectedTemplateSlug] = useState<string>(ACTIVE_TEMPLATE_SLUG);
   const [slugInput, setSlugInput] = useState('');
   const [language, setLanguage] = useState<LanguageCode>(LanguageCode.BOTH);
-  const [payload, setPayload] = useState<EditableSandPayload>(() => cloneDefaultPayload());
+  const [payload, setPayload] = useState<EditableSandPayload>(() =>
+    cloneDefaultPayload(ACTIVE_TEMPLATE_SLUG),
+  );
+
+  const selectedTemplateDetail = useMemo(
+    () => getPublicTemplateBySlug(selectedTemplateSlug) ?? AVAILABLE_TEMPLATE_DETAIL,
+    [selectedTemplateSlug],
+  );
 
   // Preview & Share URL State
   const [showLivePreview, setShowLivePreview] = useState(false);
@@ -161,28 +169,39 @@ export function AdminDashboard() {
       ? window.location.origin
       : 'http://localhost:3000';
 
+  const handleSelectTemplate = (tplSlug: string) => {
+    const resolved = getPublicTemplateBySlug(tplSlug) ?? AVAILABLE_TEMPLATE_DETAIL;
+    setSelectedTemplateSlug(resolved.slug);
+    if (!editingId) {
+      setPayload(cloneDefaultPayload(resolved.slug));
+    }
+    setStatusMessage(`Selected template: ${resolved.titleEn}.`);
+  };
+
   const handleStartNew = () => {
     setEditingId(undefined);
     setSlugInput('');
     setLanguage(LanguageCode.BOTH);
-    setPayload(cloneDefaultPayload());
+    setPayload(cloneDefaultPayload(selectedTemplateSlug));
     setPublishedRecord(null);
     setError(null);
-    setStatusMessage('Started a new invitation draft using Warm Sand Editorial Stationery.');
+    setStatusMessage(`Started a new invitation draft using ${selectedTemplateDetail.titleEn}.`);
   };
 
   const handleSelectRecord = (rec: StoredWeddingInvitation) => {
+    const resolvedSlug = getPublicTemplateBySlug(rec.templateSlug)?.slug ?? ACTIVE_TEMPLATE_SLUG;
     setEditingId(rec.id);
+    setSelectedTemplateSlug(resolvedSlug);
     setSlugInput(rec.slug);
     setLanguage(rec.language);
     setPayload({
-      ...cloneDefaultPayload(),
+      ...cloneDefaultPayload(resolvedSlug),
       ...rec.payload,
       galleryImages: [...(rec.payload.galleryImages ?? [])],
       events:
         Array.isArray(rec.payload.events) && rec.payload.events.length > 0
           ? rec.payload.events.map((e) => ({ ...e }))
-          : cloneDefaultPayload().events,
+          : cloneDefaultPayload(resolvedSlug).events,
     });
     setPublishedRecord(rec.status === 'PUBLISHED' ? rec : null);
     setError(null);
@@ -279,7 +298,7 @@ export function AdminDashboard() {
       const saved = upsertInvitation({
         id: editingId,
         slug: slugInput.trim() || undefined,
-        templateSlug: ACTIVE_TEMPLATE_SLUG,
+        templateSlug: selectedTemplateSlug,
         status: targetStatus,
         language,
         payload,
@@ -337,18 +356,18 @@ export function AdminDashboard() {
     () => ({
       slug: slugInput.trim() || 'live-preview',
       language,
-      templateSlug: AVAILABLE_TEMPLATE_DETAIL.slug,
-      templateTitleEn: AVAILABLE_TEMPLATE_DETAIL.titleEn,
-      templateTitleHi: AVAILABLE_TEMPLATE_DETAIL.titleHi,
-      webThemeKey: AVAILABLE_TEMPLATE_DETAIL.webThemeKey ?? 'sand-editorial-v1',
+      templateSlug: selectedTemplateDetail.slug,
+      templateTitleEn: selectedTemplateDetail.titleEn,
+      templateTitleHi: selectedTemplateDetail.titleHi,
+      webThemeKey: selectedTemplateDetail.webThemeKey ?? 'sand-editorial-v1',
       isAnimated: true,
-      animationConfig: AVAILABLE_TEMPLATE_DETAIL.animationConfig ?? null,
-      layoutConfig: AVAILABLE_TEMPLATE_DETAIL.layoutConfig ?? null,
-      themeConfig: AVAILABLE_TEMPLATE_DETAIL.themeConfig ?? null,
+      animationConfig: selectedTemplateDetail.animationConfig ?? null,
+      layoutConfig: selectedTemplateDetail.layoutConfig ?? null,
+      themeConfig: selectedTemplateDetail.themeConfig ?? null,
       publishedAt: null,
       webPayload: payload as unknown as Record<string, unknown>,
     }),
-    [slugInput, language, payload],
+    [slugInput, language, payload, selectedTemplateDetail],
   );
 
   if (!authReady) {
@@ -589,7 +608,11 @@ export function AdminDashboard() {
                   variant="outline"
                   onClick={() => setPreviewOpened((prev) => !prev)}
                 >
-                  {previewOpened ? 'Test Closed Envelope' : 'Show Opened Invitation'}
+                  {previewOpened
+                    ? selectedTemplateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
+                      ? 'Test Closed Palace Doors'
+                      : 'Test Closed Envelope'
+                    : 'Show Opened Invitation'}
                 </Button>
                 <Button
                   type="button"
@@ -605,12 +628,21 @@ export function AdminDashboard() {
             </div>
 
             <div className="max-h-[82vh] overflow-y-auto">
-              <SandEditorialInvitation
-                key={previewOpened ? 'opened' : 'closed'}
-                invitation={previewInvitationDto}
-                isPreviewMode={true}
-                initialOpened={previewOpened}
-              />
+              {selectedTemplateDetail.webThemeKey === 'royal-rajasthani-v1' ? (
+                <RajasthaniRoyalInvitation
+                  key={`royal-${previewOpened ? 'opened' : 'closed'}`}
+                  invitation={previewInvitationDto}
+                  isPreviewMode={true}
+                  initialOpened={previewOpened}
+                />
+              ) : (
+                <SandEditorialInvitation
+                  key={`sand-${previewOpened ? 'opened' : 'closed'}`}
+                  invitation={previewInvitationDto}
+                  isPreviewMode={true}
+                  initialOpened={previewOpened}
+                />
+              )}
             </div>
           </Card>
         ) : (
@@ -619,18 +651,39 @@ export function AdminDashboard() {
             <div className="space-y-6 lg:col-span-4">
               <Card className="border-[#8A6D4B]/25 bg-white p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8A6D4B]">
-                  1. Selected Template
+                  1. Select Template ({AVAILABLE_TEMPLATES.length})
                 </p>
-                <div className="mt-3 rounded-xl border-2 border-[#183123] bg-[#F7F3EC] p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-display text-lg font-semibold text-[#183123]">
-                      {AVAILABLE_TEMPLATE_DETAIL.titleEn}
-                    </h2>
-                    <Badge tone="success">Active</Badge>
-                  </div>
-                  <p className="mt-1 text-xs text-[#26221E]/75">
-                    Only available wedding website template • Animated Envelope + Bilingual EN/HI
-                  </p>
+                <div className="mt-3 space-y-2.5">
+                  {AVAILABLE_TEMPLATES.map((tpl) => {
+                    const isSelected = selectedTemplateSlug === tpl.slug;
+                    const isRajasthani = tpl.slug === ROYAL_RAJASTHANI_TEMPLATE_SLUG;
+                    return (
+                      <button
+                        key={tpl.id}
+                        type="button"
+                        onClick={() => handleSelectTemplate(tpl.slug)}
+                        className={`w-full rounded-xl border-2 p-3.5 text-left transition ${
+                          isSelected
+                            ? 'border-[#183123] bg-[#F7F3EC] shadow-sm'
+                            : 'border-[#8A6D4B]/20 bg-white hover:border-[#8A6D4B]/50 hover:bg-[#FAF7F2]'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <h2 className="font-display text-base font-semibold text-[#183123]">
+                            {tpl.titleEn}
+                          </h2>
+                          <Badge tone={isSelected ? 'success' : 'neutral'}>
+                            {isSelected ? 'Selected' : 'Use'}
+                          </Badge>
+                        </div>
+                        <p className="mt-1 text-xs text-[#26221E]/75">
+                          {isRajasthani
+                            ? 'Palace Doors • Ganesha Sky • Scratch Heart • Royal Roadway'
+                            : 'Animated Mandala Envelope • Editorial Stationery • EN/HI'}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </Card>
 
@@ -670,6 +723,11 @@ export function AdminDashboard() {
                               {rec.payload.brideName} &amp; {rec.payload.groomName}
                             </p>
                             <p className="font-mono text-[11px] text-[#8A6D4B]">/i/{rec.slug}</p>
+                            <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9C5A3C]">
+                              {rec.templateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
+                                ? 'Royal Rajasthani'
+                                : 'Warm Sand'}
+                            </p>
                           </div>
                           <Badge tone={rec.status === 'PUBLISHED' ? 'success' : 'gold'}>
                             {rec.status}

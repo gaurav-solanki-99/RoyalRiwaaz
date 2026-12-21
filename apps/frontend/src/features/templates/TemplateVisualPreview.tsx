@@ -85,11 +85,30 @@ export function TemplateVisualPreview({
       themeConfig,
       webPayload: {
         brideName: 'Ananya Sharma',
-        groomName: 'Aarav Verma',
-        coupleQuote: 'Two souls, one timeless journey — sample layout preview.',
+        groomName: webThemeKey === 'royal-rajasthani-v1' ? 'Aarav Rathore' : 'Aarav Verma',
+        coupleQuote:
+          webThemeKey === 'royal-rajasthani-v1'
+            ? 'Two noble hearts uniting beneath the golden skies of Rajasthan — come celebrate our timeless Rajputana wedding.'
+            : 'Two souls, one timeless journey — sample layout preview.',
         brideParents: 'Smt. Sunita & Shri Rajesh Sharma',
-        groomParents: 'Smt. Kavita & Shri Suresh Verma',
-        rsvpHosts: 'Sharma & Verma Parivar',
+        groomParents:
+          webThemeKey === 'royal-rajasthani-v1'
+            ? 'Smt. Gayatri & Thakur Vikram Rathore'
+            : 'Smt. Kavita & Shri Suresh Verma',
+        rsvpHosts:
+          webThemeKey === 'royal-rajasthani-v1'
+            ? 'The Rathore & Sharma Families'
+            : 'Sharma & Verma Parivar',
+        weddingDateSummary:
+          webThemeKey === 'royal-rajasthani-v1' ? '25 November 2027' : '17 – 19 December 2026',
+        cityVenueSummary:
+          webThemeKey === 'royal-rajasthani-v1'
+            ? 'The Palace of Jaipur • Jaipur, Rajasthan'
+            : 'The Oberoi Udaivilas • Udaipur, Rajasthan',
+        heroPhotoUrl:
+          webThemeKey === 'royal-rajasthani-v1'
+            ? '/assets/venue-palace.png'
+            : '/design-materials/hero-couple.jpg',
         events:
           webThemeKey === 'sand-editorial-v1'
             ? [
@@ -130,21 +149,47 @@ export function TemplateVisualPreview({
                   dressCode: 'Evening Formal & Warm Bronze',
                 },
               ]
-            : [
-                {
-                  eventName: 'Haldi & Mehendi',
-                  eventDate: '2026-12-17',
-                  eventTime: '11:00 AM',
-                  venueAddress: 'Courtyard Lawns, Udaipur',
-                },
-                {
-                  eventName: 'Shubh Vivah & Reception',
-                  eventDate: '2026-12-18',
-                  eventTime: '07:30 PM',
-                  venueAddress: 'The Oberoi Udaivilas, Udaipur',
-                  mapsUrl: 'https://maps.google.com/?q=Udaipur',
-                },
-              ],
+            : webThemeKey === 'royal-rajasthani-v1'
+              ? [
+                  {
+                    eventName: 'Mehendi & Sangeet',
+                    eventDate: 'Tuesday, 23 Nov 2027',
+                    eventTime: '4:00 PM',
+                    venueAddress: 'Palace Courtyard, The Palace of Jaipur',
+                    dressCode: 'Marigold & Heritage Bandhani',
+                    mapsUrl: 'https://maps.google.com/?q=City+Palace+Jaipur+Rajasthan',
+                  },
+                  {
+                    eventName: 'Haldi Ceremony',
+                    eventDate: 'Wednesday, 24 Nov 2027',
+                    eventTime: '10:30 AM',
+                    venueAddress: 'Lotus Pool Pavilion, Jaipur',
+                    dressCode: 'Saffron Yellow & Ivory Linen',
+                  },
+                  {
+                    eventName: 'The Royal Wedding (Shubh Vivah)',
+                    eventDate: 'Thursday, 25 Nov 2027',
+                    eventTime: '6:30 PM • Baraat Welcome',
+                    venueAddress: 'The Heritage Darbar Hall, Palace of Jaipur, Rajasthan',
+                    dressCode: 'Royal Rajputana Silk & Safa',
+                    mapsUrl: 'https://maps.google.com/?q=City+Palace+Jaipur+Rajasthan',
+                  },
+                ]
+              : [
+                  {
+                    eventName: 'Haldi & Mehendi',
+                    eventDate: '2026-12-17',
+                    eventTime: '11:00 AM',
+                    venueAddress: 'Courtyard Lawns, Udaipur',
+                  },
+                  {
+                    eventName: 'Shubh Vivah & Reception',
+                    eventDate: '2026-12-18',
+                    eventTime: '07:30 PM',
+                    venueAddress: 'The Oberoi Udaivilas, Udaipur',
+                    mapsUrl: 'https://maps.google.com/?q=Udaipur',
+                  },
+                ],
       },
       publishedAt: null,
     };
