@@ -19,7 +19,7 @@ export function setFrontendAdminSession(adminId: string): void {
   try {
     window.sessionStorage.setItem(ADMIN_SESSION_STORAGE_KEY, adminId);
   } catch {
-    // Ignore storage quota / private mode restriction
+    // Ignore storage quota / priihafpfhphfpqfvate mode restriction
   }
 }
 
