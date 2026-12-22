@@ -3,9 +3,12 @@ import { RESERVED_INVITATION_SLUGS, slugifyInvitationTitle } from '@wedding/shar
 import {
   ACTIVE_TEMPLATE_SLUG,
   AVAILABLE_TEMPLATE_DETAIL,
+  DEFAULT_FARMAAN_CUSTOMIZATION,
   DEFAULT_RAJASTHANI_CUSTOMIZATION,
   DEFAULT_SAND_CUSTOMIZATION,
+  ROYAL_FARMAAN_TEMPLATE_SLUG,
   ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  getDefaultCustomizationForTemplate,
   getPublicTemplateBySlug,
   type EditableSandPayload,
   type SandEventItem,
@@ -139,6 +142,7 @@ export function sanitizeSandPayload(
 function getDefaultSeedRecords(): StoredWeddingInvitation[] {
   const now = '2026-12-20T00:00:00.000Z';
   const royalNow = '2026-12-21T00:00:00.000Z';
+  const farmaanNow = '2026-12-22T00:00:00.000Z';
   return [
     {
       id: 'inv-demo-ananya-aarav',
@@ -161,6 +165,17 @@ function getDefaultSeedRecords(): StoredWeddingInvitation[] {
       createdAt: royalNow,
       updatedAt: royalNow,
       publishedAt: royalNow,
+    },
+    {
+      id: 'inv-demo-rahul-ananya-farmaan',
+      slug: 'rahul-ananya-oct-2027',
+      templateSlug: ROYAL_FARMAAN_TEMPLATE_SLUG,
+      status: 'PUBLISHED',
+      language: LanguageCode.BOTH,
+      payload: DEFAULT_FARMAAN_CUSTOMIZATION,
+      createdAt: farmaanNow,
+      updatedAt: farmaanNow,
+      publishedAt: farmaanNow,
     },
   ];
 }
@@ -258,10 +273,7 @@ export function upsertInvitation(input: {
   const resolvedTemplate =
     getPublicTemplateBySlug(input.templateSlug ?? '') ?? AVAILABLE_TEMPLATE_DETAIL;
   const templateSlug = resolvedTemplate.slug;
-  const defaultsForTemplate =
-    templateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
-      ? DEFAULT_RAJASTHANI_CUSTOMIZATION
-      : DEFAULT_SAND_CUSTOMIZATION;
+  const defaultsForTemplate = getDefaultCustomizationForTemplate(templateSlug);
   const payload = sanitizeSandPayload(input.payload, defaultsForTemplate);
   const language =
     input.language === LanguageCode.EN ||
@@ -398,10 +410,7 @@ export function decodeShareToken(
     };
     const resolvedTemplate =
       getPublicTemplateBySlug(parsed.t ?? '') ?? AVAILABLE_TEMPLATE_DETAIL;
-    const defaultsForTemplate =
-      resolvedTemplate.slug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
-        ? DEFAULT_RAJASTHANI_CUSTOMIZATION
-        : DEFAULT_SAND_CUSTOMIZATION;
+    const defaultsForTemplate = getDefaultCustomizationForTemplate(resolvedTemplate.slug);
     const sanitized = sanitizeSandPayload(parsed.p ?? {}, defaultsForTemplate);
     const now = new Date().toISOString();
     return {

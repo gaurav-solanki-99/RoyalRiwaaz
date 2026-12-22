@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
 import { Suspense, type ReactNode } from 'react';
-import { Cinzel_Decorative, Lato, Montserrat, Playfair_Display } from 'next/font/google';
+import {
+  Cinzel_Decorative,
+  Great_Vibes,
+  Lato,
+  Montserrat,
+  Playfair_Display,
+} from 'next/font/google';
 import '@/styles/globals.css';
 import { ConditionalSiteChrome } from '@/components/layout/ConditionalSiteChrome';
 
@@ -32,6 +38,13 @@ const lato = Lato({
   display: 'swap',
 });
 
+const greatVibes = Great_Vibes({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-script',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: 'RoyalRiwaaz — Wedding Websites',
   description:
@@ -42,7 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${cinzelDecorative.variable} ${playfairDisplay.variable} ${montserrat.variable} ${lato.variable}`}
+      className={`${cinzelDecorative.variable} ${playfairDisplay.variable} ${montserrat.variable} ${lato.variable} ${greatVibes.variable}`}
     >
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <Suspense fallback={<main className="flex-1">{children}</main>}>

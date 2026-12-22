@@ -18,6 +18,19 @@ interface PhoneThemeVisual {
 function getTemplateVisualTheme(template: TemplateSummary): PhoneThemeVisual {
   const slug = template.slug.toLowerCase();
 
+  if (slug.includes('farmaan')) {
+    return {
+      screenClass: 'bg-gradient-to-b from-[#070505] via-[#1B090C] to-[#0A0606]',
+      textClass: 'text-[#F3D89A]',
+      accentClass: 'text-[#D4A857]',
+      motif: 'kundan-crimson',
+      couplePrimary: 'Rahul',
+      coupleSecondary: 'Ananya',
+      venueLine: 'Hotel Radisson Blu, Mumbai',
+      dateLine: '21st Oct 2027',
+    };
+  }
+
   if (slug.includes('rajasthani')) {
     return {
       screenClass: 'bg-gradient-to-b from-[#F9CA7A] via-[#D99B4E] to-[#7A1C24]',

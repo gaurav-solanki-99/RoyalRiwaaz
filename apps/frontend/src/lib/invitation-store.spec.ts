@@ -13,6 +13,7 @@ import {
 import {
   ACTIVE_TEMPLATE_SLUG,
   AVAILABLE_TEMPLATES,
+  ROYAL_FARMAAN_TEMPLATE_SLUG,
   ROYAL_RAJASTHANI_TEMPLATE_SLUG,
 } from './template-catalog';
 
@@ -32,11 +33,12 @@ describe('Pure Frontend Admin Auth, Invitation Store & Share Token', () => {
     expect(verifyFrontendAdminLogin('other', 'Gaurav@99')).toBeNull();
   });
 
-  it('exposes Warm Sand Editorial Stationery and Royal Rajasthani Heritage templates', () => {
-    expect(AVAILABLE_TEMPLATES).toHaveLength(2);
+  it('exposes Warm Sand, Royal Rajasthani Heritage, and Royal Farmaan Velvet templates', () => {
+    expect(AVAILABLE_TEMPLATES).toHaveLength(3);
     expect(AVAILABLE_TEMPLATES.map((t) => t.slug)).toEqual([
       ACTIVE_TEMPLATE_SLUG,
       ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+      ROYAL_FARMAAN_TEMPLATE_SLUG,
     ]);
   });
 

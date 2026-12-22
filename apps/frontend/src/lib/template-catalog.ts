@@ -50,6 +50,18 @@ export const SAND_CATEGORY: TemplateCategoryItem = {
 
 export const ACTIVE_TEMPLATE_SLUG = 'sand-editorial-stationery-web';
 export const ROYAL_RAJASTHANI_TEMPLATE_SLUG = 'royal-rajasthani-heritage-web';
+export const ROYAL_FARMAAN_TEMPLATE_SLUG = 'royal-farmaan-velvet-web';
+
+export const FARMAAN_CATEGORY: TemplateCategoryItem = {
+  id: 'cat-velvet-royal',
+  slug: 'velvet-royal',
+  nameEn: 'Royal Velvet Farmaan',
+  nameHi: 'शाही वेलवेट फरमान',
+  descriptionEn: 'Dark obsidian velvet, rolled crimson farmaan scroll, carved jharokha & gold dust.',
+  descriptionHi: 'रॉयल ब्लैक वेलवेट, शाही फरमान स्क्रॉल, लाल झरोखा एवं गोल्ड स्पार्कल आमंत्रण।',
+  isActive: true,
+  sortOrder: 3,
+};
 
 export const RAJASTHANI_CATEGORY: TemplateCategoryItem = {
   id: 'cat-royal-heritage',
@@ -309,9 +321,96 @@ export const ROYAL_RAJASTHANI_TEMPLATE_DETAIL: TemplateDetail = {
   pages: AVAILABLE_TEMPLATE_DETAIL.pages,
 };
 
+export const DEFAULT_FARMAAN_CUSTOMIZATION: EditableSandPayload = {
+  brideName: 'Ananya Verma',
+  groomName: 'Rahul Sharma',
+  welcomeLineEn: 'We cordially invite you to the wedding of',
+  welcomeLineHi: 'हम आपको विवाह के इस शुभ अवसर पर सादर आमंत्रित करते हैं',
+  coupleQuote: 'Two hearts, one timeless royal journey.',
+  storyNarrative:
+    'Surrounded by the warmth of family, golden lights, and timeless Indian traditions, we invite you to join us in celebrating the beginning of our forever.',
+  brideParents: 'Smt. Sunita & Shri Rajesh Verma',
+  groomParents: 'Smt. Kavita & Shri Suresh Sharma',
+  rsvpHosts: 'The Sharma & Verma Families',
+  rsvpDeadline: '30 September 2027',
+  weddingDateSummary: '21 October 2027',
+  cityVenueSummary: 'Hotel Radisson Blu, Mumbai',
+  venueMapsUrl: 'https://maps.google.com/?q=Radisson+Blu+Mumbai',
+  travelAirportNote:
+    'Chhatrapati Shivaji Maharaj International Airport is 20 minutes from Hotel Radisson Blu, Mumbai.',
+  travelStayNote:
+    'Suites are reserved for our outstation guests from 20th to 22nd October 2027.',
+  heroPhotoUrl: '/assets/farmaan/couple-hero.png',
+  storyPhotoUrl: '',
+  galleryImages: [],
+  events: [
+    {
+      eventName: 'Mehendi Ceremony',
+      eventDate: '20 October 2027',
+      eventTime: '4:00 PM onwards',
+      venueAddress: 'Radisson Hotel, Mumbai',
+      dressCode: 'Shades of Green & Yellow',
+    },
+    {
+      eventName: 'Haldi Ceremony',
+      eventDate: '21 October 2027',
+      eventTime: '11:00 AM onwards',
+      venueAddress: 'Poolside Courtyard, Radisson Hotel',
+      dressCode: 'Marigold Yellow & Ivory',
+    },
+    {
+      eventName: 'Wedding Ceremony',
+      eventDate: '21 October 2027',
+      eventTime: '7:00 PM onwards',
+      venueAddress: 'Hotel Radisson Blu, Mumbai',
+      dressCode: 'Royal Crimson, Ivory & Gold',
+      mapsUrl: 'https://maps.google.com/?q=Radisson+Blu+Mumbai',
+    },
+  ],
+};
+
+export const ROYAL_FARMAAN_TEMPLATE_DETAIL: TemplateDetail = {
+  id: 'tpl-royal-farmaan',
+  slug: ROYAL_FARMAAN_TEMPLATE_SLUG,
+  categoryId: FARMAAN_CATEGORY.id,
+  categorySlug: FARMAAN_CATEGORY.slug,
+  categoryNameEn: FARMAAN_CATEGORY.nameEn,
+  categoryNameHi: FARMAAN_CATEGORY.nameHi,
+  titleEn: 'Royal Farmaan Velvet Scroll',
+  titleHi: 'शाही फरमान वेलवेट स्क्रॉल निमंत्रण',
+  descriptionEn:
+    'Midnight velvet welcome cover with rolled crimson farmaan scroll, carved wooden jharokha archway, couple portrait, golden sparkle streaks, vinyl music player, and wax-seal RSVP.',
+  descriptionHi:
+    'डार्क वेलवेट वेलकम पेज, शाही लाल फरमान स्क्रॉल, कार्व्ड झरोखा, युगल चित्र, गोल्डन स्पार्कल, लाइव काउंटडाउन एवं आरएसवीपी।',
+  format: TemplateFormat.WEB,
+  isAnimated: true,
+  isFeatured: true,
+  supportedLanguage: LanguageCode.BOTH,
+  priceInr: 229900,
+  mrpInr: 299900,
+  thumbnailUrl: '/assets/farmaan/couple-hero.png',
+  samplePreviewUrl: `/templates/${ROYAL_FARMAAN_TEMPLATE_SLUG}/preview`,
+  webThemeKey: 'royal-farmaan-v1',
+  isPublished: true,
+  createdAt: '2026-12-22T00:00:00.000Z',
+  updatedAt: '2026-12-22T00:00:00.000Z',
+  animationConfig: { preset: 'farmaan-scroll-reveal', durationMs: 650 },
+  layoutConfig: { navigationStyle: 'vertical-editorial', maxWidth: '640px' },
+  themeConfig: {
+    backgroundColor: '#060404',
+    surface: '#140D0E',
+    primaryColor: '#7B161E',
+    accentColor: '#D4A857',
+    inkColor: '#F4E6C8',
+  },
+  category: FARMAAN_CATEGORY,
+  pages: AVAILABLE_TEMPLATE_DETAIL.pages,
+};
+
 export const AVAILABLE_TEMPLATE_DETAILS: TemplateDetail[] = [
   AVAILABLE_TEMPLATE_DETAIL,
   ROYAL_RAJASTHANI_TEMPLATE_DETAIL,
+  ROYAL_FARMAAN_TEMPLATE_DETAIL,
 ];
 
 export const AVAILABLE_TEMPLATES: TemplateSummary[] = AVAILABLE_TEMPLATE_DETAILS;
@@ -324,7 +423,9 @@ export function getDefaultCustomizationForTemplate(templateSlug: string): Editab
   const source =
     templateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
       ? DEFAULT_RAJASTHANI_CUSTOMIZATION
-      : DEFAULT_SAND_CUSTOMIZATION;
+      : templateSlug === ROYAL_FARMAAN_TEMPLATE_SLUG
+        ? DEFAULT_FARMAAN_CUSTOMIZATION
+        : DEFAULT_SAND_CUSTOMIZATION;
   return {
     ...source,
     galleryImages: [...(source.galleryImages ?? [])],

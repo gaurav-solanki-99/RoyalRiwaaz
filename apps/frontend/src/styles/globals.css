@@ -118,6 +118,27 @@ body {
   animation: sealGentlePulse 2.2s ease-in-out infinite;
 }
 
+@keyframes farmaanDanceSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg) scale(1);
+  }
+  25% {
+    transform: translateY(-6px) rotate(1.2deg) scale(1.015);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-0.8deg) scale(1);
+  }
+  75% {
+    transform: translateY(-7px) rotate(1.8deg) scale(1.02);
+  }
+}
+
+.animate-farmaan-dance {
+  transform-origin: 50% 88%;
+  animation: farmaanDanceSway 3.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -130,7 +151,8 @@ body {
   .animate-sand-text-4,
   .animate-sand-text-5,
   .animate-sand-float,
-  .animate-seal-pulse {
+  .animate-seal-pulse,
+  .animate-farmaan-dance {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -83,7 +83,45 @@ export function TemplateVisualPreview({
       animationConfig,
       layoutConfig: layoutConfig ?? { navigationStyle: 'top-tabs' },
       themeConfig,
-      webPayload: {
+      webPayload:
+        webThemeKey === 'royal-farmaan-v1'
+          ? {
+              brideName: 'Ananya Verma',
+              groomName: 'Rahul Sharma',
+              welcomeLineEn: 'We cordially invite you to the wedding of',
+              coupleQuote: 'Two hearts, one timeless royal journey.',
+              brideParents: 'Smt. Sunita & Shri Rajesh Verma',
+              groomParents: 'Smt. Kavita & Shri Suresh Sharma',
+              rsvpHosts: 'The Sharma & Verma Families',
+              weddingDateSummary: '21 October 2027',
+              cityVenueSummary: 'Hotel Radisson Blu, Mumbai',
+              heroPhotoUrl: '/assets/farmaan/couple-hero.png',
+              events: [
+                {
+                  eventName: 'Mehendi Ceremony',
+                  eventDate: '20 October 2027',
+                  eventTime: '4:00 PM onwards',
+                  venueAddress: 'Radisson Hotel, Mumbai',
+                  dressCode: 'Shades of Green & Yellow',
+                },
+                {
+                  eventName: 'Haldi Ceremony',
+                  eventDate: '21 October 2027',
+                  eventTime: '11:00 AM onwards',
+                  venueAddress: 'Poolside Courtyard, Radisson Hotel',
+                  dressCode: 'Marigold Yellow & Ivory',
+                },
+                {
+                  eventName: 'Wedding Ceremony',
+                  eventDate: '21 October 2027',
+                  eventTime: '7:00 PM onwards',
+                  venueAddress: 'Hotel Radisson Blu, Mumbai',
+                  dressCode: 'Royal Crimson, Ivory & Gold',
+                  mapsUrl: 'https://maps.google.com/?q=Radisson+Blu+Mumbai',
+                },
+              ],
+            }
+          : {
         brideName: 'Ananya Sharma',
         groomName: webThemeKey === 'royal-rajasthani-v1' ? 'Aarav Rathore' : 'Aarav Verma',
         coupleQuote:

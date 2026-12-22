@@ -21,6 +21,7 @@ import { slugifyInvitationTitle } from '@wedding/shared-utils';
 import { Badge, Button, Card } from '@wedding/ui';
 import { SandEditorialInvitation } from '@/features/invitations/SandEditorialInvitation';
 import { RajasthaniRoyalInvitation } from '@/features/invitations/RajasthaniRoyalInvitation';
+import { RoyalFarmaanInvitation } from '@/features/invitations/RoyalFarmaanInvitation';
 import {
   clearFrontendAdminSession,
   getFrontendAdminSession,
@@ -39,6 +40,7 @@ import {
   ACTIVE_TEMPLATE_SLUG,
   AVAILABLE_TEMPLATE_DETAIL,
   AVAILABLE_TEMPLATES,
+  ROYAL_FARMAAN_TEMPLATE_SLUG,
   ROYAL_RAJASTHANI_TEMPLATE_SLUG,
   getDefaultCustomizationForTemplate,
   getPublicTemplateBySlug,
@@ -611,7 +613,9 @@ export function AdminDashboard() {
                   {previewOpened
                     ? selectedTemplateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
                       ? 'Test Closed Palace Doors'
-                      : 'Test Closed Envelope'
+                      : selectedTemplateSlug === ROYAL_FARMAAN_TEMPLATE_SLUG
+                        ? 'Test Closed Farmaan Cover'
+                        : 'Test Closed Envelope'
                     : 'Show Opened Invitation'}
                 </Button>
                 <Button
@@ -631,6 +635,13 @@ export function AdminDashboard() {
               {selectedTemplateDetail.webThemeKey === 'royal-rajasthani-v1' ? (
                 <RajasthaniRoyalInvitation
                   key={`royal-${previewOpened ? 'opened' : 'closed'}`}
+                  invitation={previewInvitationDto}
+                  isPreviewMode={true}
+                  initialOpened={previewOpened}
+                />
+              ) : selectedTemplateDetail.webThemeKey === 'royal-farmaan-v1' ? (
+                <RoyalFarmaanInvitation
+                  key={`farmaan-${previewOpened ? 'opened' : 'closed'}`}
                   invitation={previewInvitationDto}
                   isPreviewMode={true}
                   initialOpened={previewOpened}
@@ -657,6 +668,7 @@ export function AdminDashboard() {
                   {AVAILABLE_TEMPLATES.map((tpl) => {
                     const isSelected = selectedTemplateSlug === tpl.slug;
                     const isRajasthani = tpl.slug === ROYAL_RAJASTHANI_TEMPLATE_SLUG;
+                    const isFarmaan = tpl.slug === ROYAL_FARMAAN_TEMPLATE_SLUG;
                     return (
                       <button
                         key={tpl.id}
@@ -679,7 +691,9 @@ export function AdminDashboard() {
                         <p className="mt-1 text-xs text-[#26221E]/75">
                           {isRajasthani
                             ? 'Palace Doors • Ganesha Sky • Scratch Heart • Royal Roadway'
-                            : 'Animated Mandala Envelope • Editorial Stationery • EN/HI'}
+                            : isFarmaan
+                              ? 'Velvet Black • Rolled Crimson Scroll • Archway Couple • Vinyl Player'
+                              : 'Animated Mandala Envelope • Editorial Stationery • EN/HI'}
                         </p>
                       </button>
                     );
@@ -726,7 +740,9 @@ export function AdminDashboard() {
                             <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9C5A3C]">
                               {rec.templateSlug === ROYAL_RAJASTHANI_TEMPLATE_SLUG
                                 ? 'Royal Rajasthani'
-                                : 'Warm Sand'}
+                                : rec.templateSlug === ROYAL_FARMAAN_TEMPLATE_SLUG
+                                  ? 'Royal Farmaan'
+                                  : 'Warm Sand'}
                             </p>
                           </div>
                           <Badge tone={rec.status === 'PUBLISHED' ? 'success' : 'gold'}>
