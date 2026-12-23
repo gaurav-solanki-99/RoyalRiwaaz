@@ -9,6 +9,7 @@ import {
 } from 'next/font/google';
 import '@/styles/globals.css';
 import { ConditionalSiteChrome } from '@/components/layout/ConditionalSiteChrome';
+import { SITE_BASE_URL } from '@/lib/og-metadata';
 
 const cinzelDecorative = Cinzel_Decorative({
   subsets: ['latin'],
@@ -46,9 +47,33 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_BASE_URL),
   title: 'RoyalRiwaaz — Wedding Websites',
   description:
     'Bespoke bilingual wedding websites with animated envelopes, ceremony schedules, venue maps, and interactive RSVP. Preview live and order via WhatsApp.',
+  openGraph: {
+    type: 'website',
+    siteName: 'RoyalRiwaaz',
+    title: 'RoyalRiwaaz — Bespoke Indian Wedding Websites',
+    description:
+      'Bespoke bilingual wedding websites with animated envelopes, ceremony schedules, venue maps, and interactive RSVP.',
+    images: [
+      {
+        url: '/og/sand-editorial.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'RoyalRiwaaz Wedding Websites',
+        type: 'image/jpeg',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'RoyalRiwaaz — Bespoke Indian Wedding Websites',
+    description:
+      'Bespoke bilingual wedding websites with animated envelopes, ceremony schedules, venue maps, and interactive RSVP.',
+    images: ['/og/sand-editorial.jpg'],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
