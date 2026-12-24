@@ -6,8 +6,10 @@ import {
   DEFAULT_FARMAAN_CUSTOMIZATION,
   DEFAULT_RAJASTHANI_CUSTOMIZATION,
   DEFAULT_SAND_CUSTOMIZATION,
+  DEFAULT_VELVET_ARCH_CUSTOMIZATION,
   ROYAL_FARMAAN_TEMPLATE_SLUG,
   ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  ROYAL_VELVET_ARCH_TEMPLATE_SLUG,
   getDefaultCustomizationForTemplate,
   getPublicTemplateBySlug,
   type EditableSandPayload,
@@ -176,6 +178,17 @@ function getDefaultSeedRecords(): StoredWeddingInvitation[] {
       createdAt: farmaanNow,
       updatedAt: farmaanNow,
       publishedAt: farmaanNow,
+    },
+    {
+      id: 'inv-demo-aarav-vanshika-velvet',
+      slug: 'aarav-vanshika-jan-2027',
+      templateSlug: ROYAL_VELVET_ARCH_TEMPLATE_SLUG,
+      status: 'PUBLISHED',
+      language: LanguageCode.BOTH,
+      payload: DEFAULT_VELVET_ARCH_CUSTOMIZATION,
+      createdAt: '2026-12-23T00:00:00.000Z',
+      updatedAt: '2026-12-23T00:00:00.000Z',
+      publishedAt: '2026-12-23T00:00:00.000Z',
     },
   ];
 }

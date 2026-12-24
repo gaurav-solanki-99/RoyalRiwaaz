@@ -51,6 +51,18 @@ export const SAND_CATEGORY: TemplateCategoryItem = {
 export const ACTIVE_TEMPLATE_SLUG = 'sand-editorial-stationery-web';
 export const ROYAL_RAJASTHANI_TEMPLATE_SLUG = 'royal-rajasthani-heritage-web';
 export const ROYAL_FARMAAN_TEMPLATE_SLUG = 'royal-farmaan-velvet-web';
+export const ROYAL_VELVET_ARCH_TEMPLATE_SLUG = 'the-royal-velvet-arch-web';
+
+export const VELVET_ARCH_CATEGORY: TemplateCategoryItem = {
+  id: 'cat-velvet-arch',
+  slug: 'velvet-arch',
+  nameEn: 'Royal Velvet Arch',
+  nameHi: 'रॉयल वेलवेट आर्च',
+  descriptionEn: 'Pleated velvet theater curtains, jhumar lights-on reveal & grand crystal ballroom.',
+  descriptionHi: 'रॉयल वेलवेट पर्दे, झूमर लाइट्स-ऑन अनुभव एवं शाही बॉलरूम।',
+  isActive: true,
+  sortOrder: 4,
+};
 
 export const FARMAAN_CATEGORY: TemplateCategoryItem = {
   id: 'cat-velvet-royal',
@@ -407,10 +419,104 @@ export const ROYAL_FARMAAN_TEMPLATE_DETAIL: TemplateDetail = {
   pages: AVAILABLE_TEMPLATE_DETAIL.pages,
 };
 
+export const DEFAULT_VELVET_ARCH_CUSTOMIZATION: EditableSandPayload = {
+  brideName: 'Vanshika Kapoor',
+  groomName: 'Aarav Mehta',
+  welcomeLineEn: 'Welcome to the Celebration',
+  welcomeLineHi: 'शाही वैवाहिक उत्सव में आपका हार्दिक स्वागत है',
+  coupleQuote: 'Two souls united under the golden chandeliers of a timeless palace.',
+  storyNarrative:
+    'Surrounded by loved ones, golden chandelier light, and timeless royal grace, we invite you to celebrate the beginning of our forever.',
+  brideParents: 'A vision of grace, beauty, and joyful laughter.',
+  groomParents: 'A man of charm, warmth, and enduring love.',
+  rsvpHosts: 'The Mehta & Kapoor Families',
+  rsvpDeadline: 'December 20',
+  weddingDateSummary: '01.25.2027',
+  cityVenueSummary: 'The Grand Ballroom • 250 Palace Drive',
+  venueMapsUrl: 'https://maps.google.com/?q=250+Palace+Drive+Udaipur',
+  travelAirportNote:
+    'Complimentary valet parking and royal chauffeur transfers are arranged for all guests.',
+  travelStayNote:
+    'Luxury palace suites are reserved for outstation guests attending the wedding celebrations.',
+  heroPhotoUrl: '',
+  storyPhotoUrl: '',
+  galleryImages: [],
+  events: [
+    {
+      eventName: 'Sangeet & Music Night',
+      eventDate: 'Jan 24, 2027',
+      eventTime: '7:00 PM',
+      venueAddress: 'Grand Ballroom',
+      dressCode: 'Music, Dance & Celebration',
+    },
+    {
+      eventName: 'Haldi & Mehendi',
+      eventDate: 'Jan 25, 2027',
+      eventTime: '10:00 AM',
+      venueAddress: 'Palace Courtyard',
+      dressCode: 'Henna & Yellow Rituals',
+    },
+    {
+      eventName: 'The Wedding Ceremony',
+      eventDate: 'Jan 25, 2027',
+      eventTime: '4:00 PM',
+      venueAddress: 'Sacred Mandap',
+      dressCode: 'Eternal Vows under the Golden Arch',
+      mapsUrl: 'https://maps.google.com/?q=250+Palace+Drive+Udaipur',
+    },
+    {
+      eventName: 'Grand Reception',
+      eventDate: 'Jan 25, 2027',
+      eventTime: '8:00 PM',
+      venueAddress: 'Royal Banquet Hall',
+      dressCode: 'A Night of Feasting & Dancing',
+    },
+  ],
+};
+
+export const ROYAL_VELVET_ARCH_TEMPLATE_DETAIL: TemplateDetail = {
+  id: 'tpl-royal-velvet-arch',
+  slug: ROYAL_VELVET_ARCH_TEMPLATE_SLUG,
+  categoryId: VELVET_ARCH_CATEGORY.id,
+  categorySlug: VELVET_ARCH_CATEGORY.slug,
+  categoryNameEn: VELVET_ARCH_CATEGORY.nameEn,
+  categoryNameHi: VELVET_ARCH_CATEGORY.nameHi,
+  titleEn: 'The Royal Velvet Arch',
+  titleHi: 'द रॉयल वेलवेट आर्च वेब निमंत्रण',
+  descriptionEn:
+    'Real pleated crimson velvet curtains with a dramatic jhumar chandelier lights-off to lights-on reveal, maroon rose Meet the Couple, countdown plaques, arched celebration events, grand ballroom venue, and gold-framed RSVP.',
+  descriptionHi:
+    'रियल वेलवेट पर्दे, झूमर लाइट्स-ऑन एनिमेशन, मीट द कपल, लाइव काउंटडाउन, शाही इवेंट्स एवं ग्रैंड बॉलरूम वेन्यू।',
+  format: TemplateFormat.WEB,
+  isAnimated: true,
+  isFeatured: true,
+  supportedLanguage: LanguageCode.BOTH,
+  priceInr: 269900,
+  mrpInr: 349900,
+  thumbnailUrl: '/og/royal-velvet-arch.jpg',
+  samplePreviewUrl: `/templates/${ROYAL_VELVET_ARCH_TEMPLATE_SLUG}/preview`,
+  webThemeKey: 'royal-velvet-arch-v1',
+  isPublished: true,
+  createdAt: '2026-12-23T00:00:00.000Z',
+  updatedAt: '2026-12-23T00:00:00.000Z',
+  animationConfig: { preset: 'velvet-curtain-chandelier-reveal', durationMs: 2200 },
+  layoutConfig: { navigationStyle: 'top-bar-editorial', maxWidth: '100%' },
+  themeConfig: {
+    backgroundColor: '#3A060C',
+    surface: '#F8F1E4',
+    primaryColor: '#6B0D18',
+    accentColor: '#D4A857',
+    inkColor: '#3D1216',
+  },
+  category: VELVET_ARCH_CATEGORY,
+  pages: AVAILABLE_TEMPLATE_DETAIL.pages,
+};
+
 export const AVAILABLE_TEMPLATE_DETAILS: TemplateDetail[] = [
   AVAILABLE_TEMPLATE_DETAIL,
   ROYAL_RAJASTHANI_TEMPLATE_DETAIL,
   ROYAL_FARMAAN_TEMPLATE_DETAIL,
+  ROYAL_VELVET_ARCH_TEMPLATE_DETAIL,
 ];
 
 export const AVAILABLE_TEMPLATES: TemplateSummary[] = AVAILABLE_TEMPLATE_DETAILS;
@@ -425,7 +531,9 @@ export function getDefaultCustomizationForTemplate(templateSlug: string): Editab
       ? DEFAULT_RAJASTHANI_CUSTOMIZATION
       : templateSlug === ROYAL_FARMAAN_TEMPLATE_SLUG
         ? DEFAULT_FARMAAN_CUSTOMIZATION
-        : DEFAULT_SAND_CUSTOMIZATION;
+        : templateSlug === ROYAL_VELVET_ARCH_TEMPLATE_SLUG
+          ? DEFAULT_VELVET_ARCH_CUSTOMIZATION
+          : DEFAULT_SAND_CUSTOMIZATION;
   return {
     ...source,
     galleryImages: [...(source.galleryImages ?? [])],

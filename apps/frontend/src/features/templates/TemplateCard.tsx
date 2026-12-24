@@ -18,6 +18,19 @@ interface PhoneThemeVisual {
 function getTemplateVisualTheme(template: TemplateSummary): PhoneThemeVisual {
   const slug = template.slug.toLowerCase();
 
+  if (slug.includes('velvet-arch')) {
+    return {
+      screenClass: 'bg-gradient-to-b from-[#6B0D18] via-[#3B060C] to-[#1E0306]',
+      textClass: 'text-[#F5D692]',
+      accentClass: 'text-[#D4A857]',
+      motif: 'kundan-crimson',
+      couplePrimary: 'Aarav',
+      coupleSecondary: 'Vanshika',
+      venueLine: 'The Grand Ballroom',
+      dateLine: '01.25.2027',
+    };
+  }
+
   if (slug.includes('farmaan')) {
     return {
       screenClass: 'bg-gradient-to-b from-[#070505] via-[#1B090C] to-[#0A0606]',

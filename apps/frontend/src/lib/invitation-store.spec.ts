@@ -15,6 +15,7 @@ import {
   AVAILABLE_TEMPLATES,
   ROYAL_FARMAAN_TEMPLATE_SLUG,
   ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  ROYAL_VELVET_ARCH_TEMPLATE_SLUG,
 } from './template-catalog';
 
 describe('Pure Frontend Admin Auth, Invitation Store & Share Token', () => {
@@ -33,12 +34,13 @@ describe('Pure Frontend Admin Auth, Invitation Store & Share Token', () => {
     expect(verifyFrontendAdminLogin('other', 'Gaurav@99')).toBeNull();
   });
 
-  it('exposes Warm Sand, Royal Rajasthani Heritage, and Royal Farmaan Velvet templates', () => {
-    expect(AVAILABLE_TEMPLATES).toHaveLength(3);
+  it('exposes all 4 curated wedding website templates', () => {
+    expect(AVAILABLE_TEMPLATES).toHaveLength(4);
     expect(AVAILABLE_TEMPLATES.map((t) => t.slug)).toEqual([
       ACTIVE_TEMPLATE_SLUG,
       ROYAL_RAJASTHANI_TEMPLATE_SLUG,
       ROYAL_FARMAAN_TEMPLATE_SLUG,
+      ROYAL_VELVET_ARCH_TEMPLATE_SLUG,
     ]);
   });
 

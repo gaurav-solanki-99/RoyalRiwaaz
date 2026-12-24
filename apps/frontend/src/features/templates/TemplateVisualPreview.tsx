@@ -84,7 +84,50 @@ export function TemplateVisualPreview({
       layoutConfig: layoutConfig ?? { navigationStyle: 'top-tabs' },
       themeConfig,
       webPayload:
-        webThemeKey === 'royal-farmaan-v1'
+        webThemeKey === 'royal-velvet-arch-v1'
+          ? {
+              brideName: 'Vanshika Kapoor',
+              groomName: 'Aarav Mehta',
+              welcomeLineEn: 'Welcome to the Celebration',
+              brideParents: 'A vision of grace, beauty, and joyful laughter.',
+              groomParents: 'A man of charm, warmth, and enduring love.',
+              rsvpHosts: 'The Mehta & Kapoor Families',
+              rsvpDeadline: 'December 20',
+              weddingDateSummary: '01.25.2027',
+              cityVenueSummary: 'The Grand Ballroom • 250 Palace Drive',
+              events: [
+                {
+                  eventName: 'Sangeet & Music Night',
+                  eventDate: 'Jan 24, 2027',
+                  eventTime: '7:00 PM',
+                  venueAddress: 'Grand Ballroom',
+                  dressCode: 'Music, Dance & Celebration',
+                },
+                {
+                  eventName: 'Haldi & Mehendi',
+                  eventDate: 'Jan 25, 2027',
+                  eventTime: '10:00 AM',
+                  venueAddress: 'Palace Courtyard',
+                  dressCode: 'Henna & Yellow Rituals',
+                },
+                {
+                  eventName: 'The Wedding Ceremony',
+                  eventDate: 'Jan 25, 2027',
+                  eventTime: '4:00 PM',
+                  venueAddress: 'Sacred Mandap',
+                  dressCode: 'Eternal Vows under the Golden Arch',
+                  mapsUrl: 'https://maps.google.com/?q=250+Palace+Drive+Udaipur',
+                },
+                {
+                  eventName: 'Grand Reception',
+                  eventDate: 'Jan 25, 2027',
+                  eventTime: '8:00 PM',
+                  venueAddress: 'Royal Banquet Hall',
+                  dressCode: 'A Night of Feasting & Dancing',
+                },
+              ],
+            }
+          : webThemeKey === 'royal-farmaan-v1'
           ? {
               brideName: 'Ananya Verma',
               groomName: 'Rahul Sharma',

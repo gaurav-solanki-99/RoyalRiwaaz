@@ -5,6 +5,7 @@ import { LanguageCode, type PublicWebInvitationDto } from '@wedding/shared-types
 import { SandEditorialInvitation } from './SandEditorialInvitation';
 import { RajasthaniRoyalInvitation } from './RajasthaniRoyalInvitation';
 import { RoyalFarmaanInvitation } from './RoyalFarmaanInvitation';
+import { RoyalVelvetArchInvitation } from './RoyalVelvetArchInvitation';
 
 interface WebInvitationEvent {
   eventName?: string;
@@ -160,6 +161,10 @@ export function WebInvitationRenderer({
 
   if (invitation.webThemeKey === 'royal-farmaan-v1') {
     return <RoyalFarmaanInvitation invitation={invitation} isPreviewMode={isPreviewMode} />;
+  }
+
+  if (invitation.webThemeKey === 'royal-velvet-arch-v1') {
+    return <RoyalVelvetArchInvitation invitation={invitation} isPreviewMode={isPreviewMode} />;
   }
 
   const showTabs =

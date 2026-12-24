@@ -22,6 +22,7 @@ import { Badge, Button, Card } from '@wedding/ui';
 import { SandEditorialInvitation } from '@/features/invitations/SandEditorialInvitation';
 import { RajasthaniRoyalInvitation } from '@/features/invitations/RajasthaniRoyalInvitation';
 import { RoyalFarmaanInvitation } from '@/features/invitations/RoyalFarmaanInvitation';
+import { RoyalVelvetArchInvitation } from '@/features/invitations/RoyalVelvetArchInvitation';
 import {
   clearFrontendAdminSession,
   getFrontendAdminSession,
@@ -42,6 +43,7 @@ import {
   AVAILABLE_TEMPLATES,
   ROYAL_FARMAAN_TEMPLATE_SLUG,
   ROYAL_RAJASTHANI_TEMPLATE_SLUG,
+  ROYAL_VELVET_ARCH_TEMPLATE_SLUG,
   getDefaultCustomizationForTemplate,
   getPublicTemplateBySlug,
   type EditableSandPayload,
@@ -615,7 +617,9 @@ export function AdminDashboard() {
                       ? 'Test Closed Palace Doors'
                       : selectedTemplateSlug === ROYAL_FARMAAN_TEMPLATE_SLUG
                         ? 'Test Closed Farmaan Cover'
-                        : 'Test Closed Envelope'
+                        : selectedTemplateSlug === ROYAL_VELVET_ARCH_TEMPLATE_SLUG
+                          ? 'Test Closed Velvet Curtains'
+                          : 'Test Closed Envelope'
                     : 'Show Opened Invitation'}
                 </Button>
                 <Button
@@ -646,6 +650,13 @@ export function AdminDashboard() {
                   isPreviewMode={true}
                   initialOpened={previewOpened}
                 />
+              ) : selectedTemplateDetail.webThemeKey === 'royal-velvet-arch-v1' ? (
+                <RoyalVelvetArchInvitation
+                  key={`velvet-${previewOpened ? 'opened' : 'closed'}`}
+                  invitation={previewInvitationDto}
+                  isPreviewMode={true}
+                  initialOpened={previewOpened}
+                />
               ) : (
                 <SandEditorialInvitation
                   key={`sand-${previewOpened ? 'opened' : 'closed'}`}
@@ -669,6 +680,7 @@ export function AdminDashboard() {
                     const isSelected = selectedTemplateSlug === tpl.slug;
                     const isRajasthani = tpl.slug === ROYAL_RAJASTHANI_TEMPLATE_SLUG;
                     const isFarmaan = tpl.slug === ROYAL_FARMAAN_TEMPLATE_SLUG;
+                    const isVelvetArch = tpl.slug === ROYAL_VELVET_ARCH_TEMPLATE_SLUG;
                     return (
                       <button
                         key={tpl.id}
@@ -693,7 +705,9 @@ export function AdminDashboard() {
                             ? 'Palace Doors • Ganesha Sky • Scratch Heart • Royal Roadway'
                             : isFarmaan
                               ? 'Velvet Black • Rolled Crimson Scroll • Archway Couple • Vinyl Player'
-                              : 'Animated Mandala Envelope • Editorial Stationery • EN/HI'}
+                              : isVelvetArch
+                                ? 'Pleated Velvet Curtains • Jhumar Lights-On • Crystal Ballroom'
+                                : 'Animated Mandala Envelope • Editorial Stationery • EN/HI'}
                         </p>
                       </button>
                     );
@@ -742,7 +756,9 @@ export function AdminDashboard() {
                                 ? 'Royal Rajasthani'
                                 : rec.templateSlug === ROYAL_FARMAAN_TEMPLATE_SLUG
                                   ? 'Royal Farmaan'
-                                  : 'Warm Sand'}
+                                  : rec.templateSlug === ROYAL_VELVET_ARCH_TEMPLATE_SLUG
+                                    ? 'Velvet Arch'
+                                    : 'Warm Sand'}
                             </p>
                           </div>
                           <Badge tone={rec.status === 'PUBLISHED' ? 'success' : 'gold'}>
